@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>De Vlerk — Amfibieboten Nijmegen | Boek je plek</title>
+<meta name="description" content="Boek je amfibieboottocht in Nijmegen bij De Vlerk. Van de Waal het land op!" />
+<meta name="theme-color" content="#1E3A3A" />
+<meta property="og:title" content="De Vlerk — Amfibieboten Nijmegen" />
+<meta property="og:description" content="Boek je amfibieboottocht in Nijmegen bij De Vlerk. Van de Waal het land op!" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='22' x2='12' y2='8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #FF6B35; --orange-dark: #C2410C; --orange-text: #9A3412;
+    --green: #1E3A3A; --blue: #E6F3F7;
+    --slate: #475569; --muted: #52657A; --line: #D8E1EA; --bg: #F8FAFC;
+  }
+  html { scrollbar-width: thin; scrollbar-color: #E4572E #E2E8F0; }
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: #E2E8F0; }
+  ::-webkit-scrollbar-thumb { background: #E4572E; border-radius: 8px; border: 2px solid #E2E8F0; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: #0F172A; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  :focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .hrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--orange); color: #fff; }
+  .brand h1 { font-size: 19px; letter-spacing: -.3px; line-height: 1.1; }
+  .brand h1 span { color: var(--orange-text); }
+  .brand small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+  .tabs { display: flex; gap: 4px; background: #EEF2F7; padding: 4px; border-radius: 12px; }
+  .tab { border: 0; background: transparent; padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--slate); font-family: inherit; min-height: 40px; }
+  .tab:hover { color: var(--green); background: var(--blue); }
+  .tab.on { background: var(--green); color: #fff; }
+
+  main { padding: 24px 0 32px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  h2.sec { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 900; color: var(--green); margin-bottom: 14px; }
+  h2.sec svg { color: var(--orange-text); }
+  .muted { color: var(--muted); }
+  .row-between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .note { background: #FFF7ED; border: 1px solid #FDBA74; color: #7C2D12; border-radius: 14px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 16px; line-height: 1.5; }
+
+  /* Knoppen */
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; padding: 12px 22px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; font-family: inherit; transition: background .15s, transform .1s; min-height: 44px; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--orange-dark); color: #fff; box-shadow: 0 4px 12px rgba(194,65,12,.3); }
+  .btn-primary:hover { background: #9A3412; }
+  .btn-dark { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(30,58,58,.25); }
+  .btn-dark:hover { background: #16302F; }
+  .btn-ghost { background: transparent; color: var(--slate); font-weight: 700; text-transform: none; }
+  .btn-ghost:hover { background: #EEF2F7; }
+  .btn[disabled], .btn.disabled { opacity: .45; pointer-events: none; }
+  .btn-danger { background: transparent; color: #B91C1C; text-transform: none; font-weight: 700; padding: 8px 10px; }
+  .btn-danger:hover { background: #FEF2F2; }
+
+  /* Actiebalk */
+  .promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--green); color: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; }
+  .promo .kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; color: #FFC59E; }
+  .promo .big { font-size: 19px; font-weight: 800; margin-top: 2px; }
+  .pill20 { display: inline-block; background: var(--orange-dark); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 13px; font-weight: 900; margin-left: 6px; }
+  .promo .auto { font-size: 13px; color: #D7E8EA; }
+
+  /* Wizard stappen */
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; list-style: none; }
+  .step { display: flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; background: #E2E8F0; color: #42566B; white-space: nowrap; }
+  .step.on { background: var(--orange-dark); color: #fff; }
+  .step.done { background: var(--green); color: #fff; }
+  .step .n { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.3); font-size: 10.5px; }
+  .steps .line { flex: 1; height: 1px; background: var(--line); min-width: 8px; }
+  @media(max-width: 640px){ .steps .line { display: none; } .step { font-size: 11.5px; padding: 5px 9px; } }
+
+  /* Tochtkaarten */
+  .grid3 { display: grid; gap: 12px; }
+  @media(min-width: 760px){ .grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .grid2 { display: grid; gap: 14px; }
+  @media(min-width: 760px){ .grid2 { grid-template-columns: 1fr 1fr; } .grid2b { grid-template-columns: 1fr 280px; } }
+  .tour { border: 2px solid var(--line); border-radius: 18px; background: #fff; padding: 20px; cursor: pointer; text-align: left; font-family: inherit; transition: transform .12s, box-shadow .15s, border-color .12s; color: inherit; }
+  .tour:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.08); }
+  .tour.sel { border-color: var(--orange-dark); box-shadow: 0 6px 18px rgba(194,65,12,.18); }
+  .tour .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: var(--green); margin-bottom: 10px; }
+  .tour h3 { font-size: 16px; margin-bottom: 4px; }
+  .tour p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .tour .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--slate); font-weight: 600; }
+  .tour .price { font-weight: 900; color: var(--orange-text); font-size: 15px; }
+
+  /* Datum & tijd */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 700; color: #334155; cursor: pointer; font-family: inherit; transition: border-color .12s; min-height: 42px; }
+  .chip:hover:not([disabled]) { border-color: #94A3B8; }
+  .chip.sel { border-color: var(--orange-dark); background: #FFF1EA; color: var(--green); }
+  .chip[disabled] { opacity: .4; cursor: not-allowed; }
+  .slots { display: grid; gap: 8px; margin-top: 6px; }
+  @media(min-width: 760px){ .slots { grid-template-columns: repeat(3, 1fr); } }
+  .slot { border: 2px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; text-align: left; cursor: pointer; font-family: inherit; transition: border-color .12s; color: inherit; }
+  .slot:hover:not([disabled]) { border-color: #94A3B8; }
+  .slot.sel { border-color: var(--orange-dark); background: #FFF1EA; }
+  .slot[disabled] { opacity: .4; cursor: not-allowed; }
+  .slot .t { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 14.5px; color: #1E293B; }
+  .slot .t svg { color: var(--green); }
+  .slot .free { font-size: 12px; font-weight: 700; color: #15803D; margin-top: 3px; }
+  .slot .free.full { color: #B91C1C; }
+  .lbl { font-size: 13px; font-weight: 800; color: #334155; margin: 0 0 8px; }
+
+  /* Groep & extra's */
+  .stepper { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .stepper button { width: 44px; height: 44px; border-radius: 999px; border: 0; background: #EEF2F7; font-size: 20px; font-weight: 900; color: var(--slate); cursor: pointer; font-family: inherit; }
+  .stepper button:hover:not([disabled]) { background: #E2E8F0; }
+  .stepper button[disabled] { opacity: .4; cursor: not-allowed; }
+  .stepper .num { width: 52px; text-align: center; font-size: 24px; font-weight: 900; color: var(--green); }
+  .extra { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 2px solid var(--line); border-radius: 13px; padding: 11px 13px; background: #fff; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; color: #1E293B; text-align: left; transition: border-color .12s; min-height: 46px; }
+  .extra:hover { border-color: #94A3B8; }
+  .extra.sel { border-color: var(--orange-dark); background: #FFF1EA; }
+  .extra .cb { display: grid; place-items: center; width: 20px; height: 20px; border: 2px solid #94A3B8; border-radius: 6px; margin-right: 10px; flex-shrink: 0; color: #fff; }
+  .extra.sel .cb { border-color: var(--orange-dark); background: var(--orange-dark); }
+  .extra .l { display: flex; align-items: center; }
+  .extra .pr { font-weight: 800; color: var(--green); font-size: 13.5px; white-space: nowrap; }
+  .extra .pr small { font-weight: 400; color: var(--muted); }
+
+  /* Formulier */
+  .fgrid { display: grid; gap: 12px; margin-bottom: 12px; }
+  @media(min-width: 760px){ .fgrid { grid-template-columns: 1fr 1fr; } }
+  .field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 5px; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="search"], textarea, select {
+    width: 100%; border: 1px solid #94A3B8; border-radius: 12px; padding: 11px 12px; font-size: 15px; font-family: inherit; background: #fff; color: #0F172A; min-height: 44px;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--orange-dark); }
+  .errmsg { color: #B91C1C; font-size: 13px; font-weight: 700; margin-top: 10px; }
+
+  /* Samenvatting */
+  .summary { background: var(--blue); border-radius: 18px; padding: 18px 20px; font-size: 14px; height: fit-content; }
+  .summary h3 { font-size: 16px; font-weight: 900; color: var(--green); margin-bottom: 8px; }
+  .summary .li { display: flex; align-items: center; gap: 7px; color: #334155; margin: 4px 0; }
+  .summary .li svg { color: var(--green); flex-shrink: 0; }
+  .summary hr { border: 0; border-top: 1px solid rgba(30,58,58,.18); margin: 9px 0; }
+  .summary .tot { display: flex; justify-content: space-between; align-items: center; }
+  .summary .tot b { color: var(--green); font-size: 14px; }
+  .summary .tot span { font-size: 21px; font-weight: 900; color: var(--orange-text); }
+  .summary .disc { color: #15803D; font-weight: 700; }
+
+  /* Bevestiging */
+  .confirm { max-width: 480px; margin: 8px auto; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 34px 28px; }
+  .confirm .ok { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: #DCFCE7; color: #15803D; margin: 0 auto 14px; }
+  .confirm h2 { font-size: 23px; font-weight: 900; color: var(--green); }
+  .confirm p { color: var(--muted); font-size: 14px; margin-top: 6px; line-height: 1.55; }
+  .confirm .box { background: var(--blue); border-radius: 14px; padding: 14px 16px; text-align: left; margin-top: 18px; }
+  .krow { display: flex; justify-content: space-between; gap: 12px; padding: 3.5px 0; font-size: 14px; }
+  .krow span { color: var(--muted); }
+  .krow b { color: var(--green); text-align: right; }
+  .krow b.big { font-size: 16px; }
+
+  /* Mijn boekingen */
+  .search { width: 100%; max-width: 280px; }
+  .bcard { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+  .bcard .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .bcard h3 { font-size: 15.5px; font-weight: 900; color: var(--green); }
+  .bcard .ref { font-size: 11.5px; color: var(--muted); }
+  .bcard .info { margin: 12px 0 0; }
+  .bcard .li { display: flex; align-items: center; gap: 7px; color: #334155; font-size: 13.5px; margin: 3.5px 0; }
+  .bcard .li svg { color: var(--green); }
+  .bcard .foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #EEF2F7; margin-top: 14px; padding-top: 12px; }
+  .bcard .price { font-weight: 900; color: var(--orange-text); font-size: 16px; }
+  .empty { border: 2px dashed #94A3B8; border-radius: 18px; background: #fff; padding: 34px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Beheer */
+  .stats { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); margin-bottom: 18px; }
+  @media(min-width: 760px){ .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 15px; }
+  .stat .ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--blue); color: var(--green); margin-bottom: 8px; }
+  .stat .v { font-size: 20px; font-weight: 900; color: var(--green); }
+  .stat .l { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .occrow { display: flex; align-items: center; gap: 12px; font-size: 12px; margin: 7px 0; }
+  .occrow .d { width: 76px; font-weight: 700; color: var(--slate); }
+  .occrow .bar { flex: 1; height: 15px; border-radius: 999px; background: #EEF2F7; overflow: hidden; }
+  .occrow .bar i { display: block; height: 100%; border-radius: 999px; background: var(--green); }
+  .occrow .bar i.hot { background: var(--orange-dark); }
+  .occrow .c { width: 92px; text-align: right; color: var(--muted); }
+  .tblwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; }
+  thead tr { background: var(--blue); text-align: left; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--green); padding: 12px 16px; }
+  td { padding: 11px 16px; border-top: 1px solid #EEF2F7; vertical-align: middle; }
+  td .nm { font-weight: 700; color: #1E293B; }
+  td .sub { font-size: 11.5px; color: var(--muted); }
+  .badge { display: inline-block; border: 1px solid; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 800; background: #fff; }
+  .b-nieuw { border-color: #FDBA74; color: #9A3412; background: #FFF7ED; }
+  .b-bevestigd { border-color: #7DD3FC; color: #075985; background: #F0F9FF; }
+  .b-afgerond { border-color: #86EFAC; color: #15803D; background: #F0FDF4; }
+  .b-geannuleerd { border-color: #FECACA; color: #B91C1C; background: #FEF2F2; }
+  select.status { width: auto; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 4px 8px; border: 1px solid; cursor: pointer; min-height: 34px; }
+  .del { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: transparent; color: var(--muted); border-radius: 9px; cursor: pointer; }
+  .del:hover { background: #FEF2F2; color: #B91C1C; }
+  .tag20 { background: #FFEDD5; color: #9A3412; font-size: 10px; font-weight: 800; border-radius: 5px; padding: 1px 5px; margin-left: 5px; }
+
+  footer { border-top: 1px solid var(--line); background: #fff; padding: 14px 0; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .wznav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 12px; }
+  .btn-ghost svg { vertical-align: -3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hrow">
+    <div class="brand">
+      <span class="mark" id="brandico" aria-hidden="true"></span>
+      <div>
+        <h1>de <span>vlerk</span>.nl</h1>
+        <small>Amfibieboten · Nijmegen</small>
+      </div>
+    </div>
+    <nav class="tabs" id="nav" aria-label="Hoofdmenu"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>Boekingssysteem De Vlerk · demo: boekingen worden alleen lokaal in je browser opgeslagen, er wordt niets verstuurd of betaald.</footer>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   CONFIG — DEMO-DATA, VERVANG VÓÓR LIVEGANG
+   Tochten, prijzen, datums en capaciteit hieronder zijn overgenomen uit
+   de eerste demo (boekingenTON) en zijn NIET bevestigd door De Vlerk.
+   Controleer o.a. bootcapaciteit en prijsmodel met Ton voordat dit
+   echt boekingen aanneemt. Zie STATUS.md.
+   ===================================================================== */
+var CONFIG = {
+  location: "Aanlegsteiger, Nijmegen",
+  capacity: 24,                 /* plekken per vaart (demo) */
+  discountPct: 20,              /* vaste actiekorting, 0 = geen actie */
+  storageKey: "devlerk_bookings_v2",
+  tours: [
+    { id: "rondvaart", name: "Rondvaart Nijmegen", duration: 60, price: 19.5, desc: "De klassieke amfibietocht: van de Waal door de stad, en het land weer op." },
+    { id: "avontuur", name: "Amfibie Avontuur", duration: 90, price: 27.5, desc: "De complete amfibie-ervaring: de plons in de Waal en razend over land." },
+    { id: "luxe", name: "Luxe Vaart & Snack", duration: 120, price: 39.5, desc: "Rondvaart met een drankje en bitterballen aan boord. Comfortabel genieten." }
+  ],
+  dates: ["2027-02-05","2027-02-06","2027-02-07","2027-02-12","2027-02-13","2027-02-14","2027-02-20","2027-02-21","2027-02-27","2027-02-28"],
+  times: ["13:00", "14:30", "16:00"],
+  extras: [
+    { id: "snack", name: "Snackpakket aan boord", price: 5, per: "persoon" },
+    { id: "foto", name: "Fotopakket (fotograaf mee)", price: 15, per: "boeking" },
+    { id: "gids", name: "Privégids", price: 35, per: "boeking" }
+  ]
+};
+var STATUS = {
+  nieuw: "Nieuw", bevestigd: "Bevestigd", afgerond: "Afgerond", geannuleerd: "Geannuleerd"
+};
+var SEED = [
+  { ref: "VLK-DEMO1", tourId: "rondvaart", date: "2027-02-06", time: "13:00", persons: 4, extras: ["snack"], discount: true, name: "Familie Jansen (demo)", email: "demo@voorbeeld.nl", phone: "06-12345678", remarks: "", status: "bevestigd", createdAt: "2026-10-20T10:00:00.000Z" },
+  { ref: "VLK-DEMO2", tourId: "avontuur", date: "2027-02-07", time: "14:30", persons: 2, extras: [], discount: true, name: "Sanne de Vries (demo)", email: "demo2@voorbeeld.nl", phone: "06-87654321", remarks: "Verjaardagsuitje", status: "nieuw", createdAt: "2026-10-22T14:30:00.000Z" },
+  { ref: "VLK-DEMO3", tourId: "luxe", date: "2027-02-13", time: "16:00", persons: 8, extras: ["snack","foto"], discount: false, name: "Team Kantoor Nijmegen (demo)", email: "demo3@voorbeeld.nl", phone: "024-5551234", remarks: "Bedrijfsuitje, graag factuur", status: "nieuw", createdAt: "2026-10-25T09:12:00.000Z" }
+];
+
+/* ============ ICONS (inline SVG, lucide-stijl) ============ */
+function ico(name, size) {
+  var paths = {
+    anchor: '<circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
+    calendar: '<rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    chevleft: '<path d="m15 18-6-6 6-6"/>',
+    chevright: '<path d="m9 18 6-6-6-6"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    tag: '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    ban: '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+    wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-6"/><path d="M18 10a2 2 0 0 0 0 4h4v-4Z"/>',
+    list: '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'
+  };
+  var s = size || 16;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || "") + "</svg>";
+}
+
+/* ============ HELPERS ============ */
+var DAYS = ["zo", "ma", "di", "wo", "do", "vr", "za"];
+var MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+function fmtDate(iso) {
+  var d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+}
+function fmtDateShort(iso) {
+  var d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+}
+function euro(n) { return "€ " + n.toFixed(2).replace(".", ","); }
+function tourOf(id) { return CONFIG.tours.find(function (t) { return t.id === id; }) || null; }
+function extraOf(id) { return CONFIG.extras.find(function (e) { return e.id === id; }) || null; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function minutes(time) {
+  var p = String(time).split(":");
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+}
+function endTime(time, duration) {
+  var m = minutes(time) + duration;
+  var h = Math.floor(m / 60) % 24, mm = m % 60;
+  return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+}
+function calcPrice(tourId, persons, extras, applyDiscount) {
+  var tour = tourOf(tourId);
+  if (!tour) return 0;
+  var total = tour.price * persons;
+  (extras || []).forEach(function (id) {
+    var ex = extraOf(id);
+    if (ex) total += ex.per === "persoon" ? ex.price * persons : ex.price;
+  });
+  if (applyDiscount && CONFIG.discountPct > 0) total *= (100 - CONFIG.discountPct) / 100;
+  return Math.round(total * 100) / 100;
+}
+function makeRef(existing) {
+  var c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", ref, tries = 0;
+  do {
+    ref = "VLK-";
+    for (var i = 0; i < 5; i++) ref += c[Math.floor(Math.random() * c.length)];
+    tries++;
+  } while (tries < 50 && existing.some(function (b) { return b.ref === ref; }));
+  return ref;
+}
+function upcomingDates() {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  return CONFIG.dates.filter(function (iso) { return new Date(iso + "T00:00:00") >= today; });
+}
+
+/* Alleen geldige boekingen overnemen uit opslag; kapotte/oude data
+   mag de pagina nooit laten crashen. */
+function sanitize(list) {
+  if (!Array.isArray(list)) return null;
+  return list.filter(function (b) {
+    return b && typeof b === "object" && tourOf(b.tourId) &&
+      typeof b.ref === "string" && typeof b.date === "string" && typeof b.time === "string" &&
+      isFinite(b.persons) && b.persons >= 1;
+  }).map(function (b) {
+    return {
+      ref: b.ref, tourId: b.tourId, date: b.date, time: b.time,
+      persons: Math.floor(b.persons),
+      extras: Array.isArray(b.extras) ? b.extras.filter(function (id) { return extraOf(id); }) : [],
+      discount: !!b.discount,
+      name: String(b.name || ""), email: String(b.email || ""),
+      phone: String(b.phone || ""), remarks: String(b.remarks || ""),
+      status: STATUS[b.status] ? b.status : "nieuw",
+      createdAt: String(b.createdAt || "")
+    };
+  });
+}
+function loadBookings() {
+  try {
+    var raw = localStorage.getItem(CONFIG.storageKey);
+    if (raw) {
+      var clean = sanitize(JSON.parse(raw));
+      if (clean) return clean;
+    }
+  } catch (e) { /* sandbox/privacy/kapotte data: val terug op demo */ }
+  return sanitize(SEED) || [];
+}
+
+/* ============ STATE ============ */
+var S = {
+  view: "boeken",
+  bookings: loadBookings(),
+  step: 1, tourId: null, date: null, time: null,
+  persons: 2, extras: [],
+  form: { name: "", email: "", phone: "", remarks: "" },
+  placed: null, err: "", query: ""
+};
+function save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S.bookings)); } catch (e) {} }
+
+/* Bezetting: één boot, dus boekingen die in tijd overlappen tellen mee.
+   Een Luxe Vaart (120 min) om 14:30 blokkeert zo ook plekken om 16:00. */
+function seatsUsed(date, time, tourId) {
+  var tour = tourOf(tourId);
+  var start = minutes(time), end = start + (tour ? tour.duration : 60);
+  return S.bookings.filter(function (b) {
+    if (b.date !== date || b.status === "geannuleerd") return false;
+    var bt = tourOf(b.tourId);
+    var bs = minutes(b.time), be = bs + (bt ? bt.duration : 60);
+    return bs < end && start < be;
+  }).reduce(function (s, b) { return s + b.persons; }, 0);
+}
+function left(date, time, tourId) {
+  return Math.max(0, CONFIG.capacity - seatsUsed(date, time, tourId));
+}
+function clampPersons() {
+  if (S.date && S.time && S.tourId) {
+    S.persons = Math.min(Math.max(1, S.persons), Math.max(1, left(S.date, S.time, S.tourId)));
+  }
+}
+
+/* ============ RENDER ============ */
+var app = document.getElementById("app");
+var nav = document.getElementById("nav");
+document.getElementById("brandico").innerHTML = ico("anchor", 20);
+
+function render(keepSearchFocus) {
+  var views = [["boeken", "Boeken"], ["boekingen", "Mijn boekingen"], ["beheer", "Beheer"]];
+  nav.innerHTML = views.map(function (v) {
+    return '<button type="button" class="tab ' + (S.view === v[0] ? "on" : "") + '" data-act="view:' + v[0] + '"' +
+      (S.view === v[0] ? ' aria-current="page"' : "") + ">" + v[1] + "</button>";
+  }).join("");
+
+  if (S.view === "boeken") app.innerHTML = S.placed ? renderConfirm() : renderWizard();
+  else if (S.view === "boekingen") app.innerHTML = renderMy();
+  else app.innerHTML = renderAdmin();
+
+  if (keepSearchFocus) {
+    var input = document.getElementById("search-input");
+    if (input) {
+      input.focus();
+      var len = input.value.length;
+      try { input.setSelectionRange(len, len); } catch (e) {}
+    }
+  }
+}
+
+/* ---------- Wizard ---------- */
+var STEP_LABELS = ["Tocht", "Datum & tijd", "Groep & extra's", "Gegevens"];
+
+function renderWizard() {
+  var html = "";
+  var dates = upcomingDates();
+
+  if (CONFIG.discountPct > 0) {
+    html += '<div class="promo"><div><div class="kicker">Actie geldt nu</div>' +
+      '<div class="big">' + CONFIG.discountPct + '% korting op alle boekingen<span class="pill20">−' + CONFIG.discountPct + '%</span></div></div>' +
+      '<span class="auto">' + ico("tag") + ' Korting wordt automatisch verrekend</span></div>';
+  }
+
+  html += '<ol class="steps" aria-label="Voortgang boeking">' + STEP_LABELS.map(function (l, i) {
+    var n = i + 1, cls = S.step === n ? "on" : (S.step > n ? "done" : "");
+    return '<li class="step ' + cls + '"' + (S.step === n ? ' aria-current="step"' : "") + '><span class="n">' +
+      (S.step > n ? ico("check", 12) : n) + "</span>" + l + "</li>";
+  }).join('<li class="line" aria-hidden="true"></li>') + "</ol>";
+
+  if (S.step === 1) {
+    html += '<div class="grid3">' + CONFIG.tours.map(function (t) {
+      var sel = S.tourId === t.id;
+      return '<button type="button" class="tour ' + (sel ? "sel" : "") + '" data-act="tour:' + t.id + '" aria-pressed="' + sel + '">' +
+        '<span class="ico">' + ico("anchor") + "</span>" +
+        "<h3>" + esc(t.name) + "</h3><p>" + esc(t.desc) + "</p>" +
+        '<span class="meta"><span>' + ico("clock") + " " + t.duration + ' min</span><span class="price">' + euro(t.price) + " p.p.</span></span>" +
+        "</button>";
+    }).join("") + "</div>";
+  }
+
+  if (S.step === 2) {
+    html += '<div class="card">';
+    if (!dates.length) {
+      html += '<p class="lbl">Op dit moment zijn er geen boekbare datums.</p>' +
+        '<p class="muted">Er staan nog geen nieuwe vaarten gepland. Probeer het later opnieuw.</p>';
+    } else {
+      html += '<p class="lbl" id="date-lbl">Kies een datum</p><div class="chips" role="group" aria-labelledby="date-lbl">' + dates.map(function (d) {
+        var dayFree = CONFIG.times.reduce(function (s, t) { return s + left(d, t, S.tourId); }, 0);
+        var sel = S.date === d;
+        return '<button type="button" class="chip ' + (sel ? "sel" : "") + '" data-act="date:' + d + '" aria-pressed="' + sel + '"' +
+          (dayFree === 0 ? " disabled" : "") + ">" + fmtDateShort(d) + "</button>";
+      }).join("") + "</div>";
+      if (S.date) {
+        var tour = tourOf(S.tourId);
+        html += '<p class="lbl" id="time-lbl" style="margin-top:18px">Kies een starttijd</p><div class="slots" role="group" aria-labelledby="time-lbl">' + CONFIG.times.map(function (t) {
+          var l = left(S.date, t, S.tourId), full = l === 0, sel = S.time === t;
+          return '<button type="button" class="slot ' + (sel ? "sel" : "") + '" data-act="time:' + t + '" aria-pressed="' + sel + '"' + (full ? " disabled" : "") + ">" +
+            '<span class="t">' + ico("clock") + " " + t + (tour ? " – " + endTime(t, tour.duration) : "") + "</span>" +
+            '<span class="free' + (full ? " full" : "") + '">' + (full ? "Volgeboekt" : "Nog " + l + " van " + CONFIG.capacity + " plekken") + "</span></button>";
+        }).join("") + "</div>";
+      }
+    }
+    html += "</div>";
+  }
+
+  if (S.step === 3) {
+    var maxP = S.date && S.time ? left(S.date, S.time, S.tourId) : CONFIG.capacity;
+    html += '<div class="grid2"><div class="card"><p class="lbl" id="persons-lbl">' + ico("users") + ' Met hoeveel personen?</p><div class="stepper" role="group" aria-labelledby="persons-lbl">' +
+      '<button type="button" data-act="persons:-1" aria-label="Eén persoon minder"' + (S.persons <= 1 ? " disabled" : "") + ">−</button>" +
+      '<div class="num" aria-live="polite">' + S.persons + "</div>" +
+      '<button type="button" data-act="persons:1" aria-label="Eén persoon meer"' + (S.persons >= maxP ? " disabled" : "") + ">+</button>" +
+      '<span class="muted" style="font-size:13px">' + (S.date && S.time ? "max. " + maxP + " plekken vrij" : "") + "</span></div></div>";
+    html += '<div class="card"><p class="lbl">Extra\'s</p><div style="display:grid;gap:8px">' + CONFIG.extras.map(function (ex) {
+      var on = S.extras.indexOf(ex.id) >= 0;
+      return '<button type="button" class="extra ' + (on ? "sel" : "") + '" data-act="extra:' + ex.id + '" aria-pressed="' + on + '">' +
+        '<span class="l"><span class="cb">' + (on ? ico("check", 12) : "") + "</span>" + esc(ex.name) + "</span>" +
+        '<span class="pr">+ ' + euro(ex.price) + " <small>" + (ex.per === "persoon" ? "p.p." : "per boeking") + "</small></span></button>";
+    }).join("") + "</div></div></div>";
+  }
+
+  if (S.step === 4) {
+    var tour4 = tourOf(S.tourId);
+    var f = S.form;
+    html += '<div class="grid2 grid2b"><div class="card">';
+    html += '<div class="fgrid">' +
+      fieldHTML("f-name", "Naam *", "text", "form.name", f.name, "Voor- en achternaam", "name", true) +
+      fieldHTML("f-email", "E-mail *", "email", "form.email", f.email, "jij@voorbeeld.nl", "email", true) +
+      "</div>";
+    html += '<div style="margin-bottom:12px">' + fieldHTML("f-phone", "Telefoon", "tel", "form.phone", f.phone, "06-12345678", "tel", false) + "</div>";
+    html += '<div class="field"><label for="f-remarks">Opmerking</label><textarea id="f-remarks" rows="3" data-field="form.remarks" placeholder="Bijv. rolstoel aan boord, verjaardag, etc.">' + esc(f.remarks) + "</textarea></div>";
+    if (S.err) html += '<p class="errmsg" role="alert">' + esc(S.err) + "</p>";
+    html += "</div>";
+    html += tour4 ? renderSummary(tour4) : "";
+    html += "</div>";
+  }
+
+  var canNext =
+    (S.step === 1 && !!S.tourId) ||
+    (S.step === 2 && !!S.date && !!S.time) ||
+    (S.step === 3 && S.persons >= 1) ||
+    S.step === 4;
+  html += '<div class="wznav"><button type="button" class="btn btn-ghost" data-act="prev"' + (S.step === 1 ? " disabled" : "") + ">" + ico("chevleft") + " Vorige</button>";
+  if (S.step < 4) {
+    html += '<button type="button" class="btn btn-primary" data-act="next"' + (canNext ? "" : " disabled") + '>Volgende ' + ico("chevright") + "</button>";
+  } else {
+    html += '<button type="button" class="btn btn-dark" data-act="place">' + ico("ticket") + " Boeking bevestigen</button>";
+  }
+  html += "</div>";
+  return html;
+}
+
+function fieldHTML(id, label, type, field, value, ph, autocomplete, required) {
+  return '<div class="field"><label for="' + id + '">' + label + '</label>' +
+    '<input id="' + id + '" type="' + type + '" data-field="' + field + '" value="' + esc(value) +
+    '" placeholder="' + esc(ph) + '" autocomplete="' + autocomplete + '"' + (required ? " required" : "") + "></div>";
+}
+
+function renderSummary(tour) {
+  var applyDisc = CONFIG.discountPct > 0;
+  var sub = calcPrice(tour.id, S.persons, S.extras, false);
+  var total = calcPrice(tour.id, S.persons, S.extras, applyDisc);
+  var html = '<aside class="summary" aria-label="Samenvatting van je boeking"><h3>' + esc(tour.name) + "</h3>";
+  html += '<div class="li">' + ico("calendar") + " " + fmtDate(S.date) + " · " + S.time + " – " + endTime(S.time, tour.duration) + "</div>";
+  html += '<div class="li">' + ico("pin") + " " + esc(CONFIG.location) + "</div>";
+  html += '<div class="li">' + ico("users") + " " + S.persons + (S.persons === 1 ? " persoon" : " personen") + "</div>";
+  if (S.extras.length) {
+    html += '<div class="li">' + ico("tag") + " " + S.extras.map(function (id) { var e = extraOf(id); return e ? esc(e.name) : ""; }).join(", ") + "</div>";
+  }
+  html += "<hr><div>Subtotaal: " + euro(sub) + "</div>";
+  if (applyDisc) html += '<div class="disc">Actiekorting −' + CONFIG.discountPct + "%: −" + euro(sub - total) + "</div>";
+  html += '<div class="tot"><b>Totaal</b><span>' + euro(total) + "</span></div></aside>";
+  return html;
+}
+
+function renderConfirm() {
+  var b = S.placed, tour = tourOf(b.tourId);
+  var total = calcPrice(b.tourId, b.persons, b.extras, b.discount);
+  return '<div class="confirm"><div class="ok">' + ico("check", 28) + "</div>" +
+    "<h2>Je plek zit erop!</h2>" +
+    "<p>Spring aan boord — we zien je op <b>" + fmtDate(b.date) + "</b> om <b>" + b.time + "</b> bij " + esc(CONFIG.location.toLowerCase()) + ". Zorg dat je 15 minuten van tevoren aanwezig bent.</p>" +
+    '<div class="box">' +
+    krow("Boekingsnummer", b.ref, true) + krow("Tocht", tour ? tour.name : b.tourId) +
+    krow("Datum & tijd", fmtDate(b.date) + " · " + b.time) +
+    krow("Personen", String(b.persons)) + krow("Totaal", euro(total), true) +
+    "</div>" +
+    '<p style="margin-top:14px">Bewaar je boekingsnummer — daarmee vind je de boeking terug onder "Mijn boekingen". In deze demo wordt er geen bevestigingsmail verstuurd.</p>' +
+    '<div style="margin-top:16px"><button type="button" class="btn btn-primary" data-act="newbooking">Nieuwe boeking</button></div></div>';
+}
+function krow(k, v, big) { return '<div class="krow"><span>' + esc(k) + '</span><b class="' + (big ? "big" : "") + '">' + esc(v) + "</b></div>"; }
+
+/* ---------- Mijn boekingen ---------- */
+function renderMy() {
+  var q = S.query.trim().toUpperCase();
+  var results = S.bookings.filter(function (b) {
+    return !q || b.ref.toUpperCase().indexOf(q) >= 0 || b.name.toUpperCase().indexOf(q) >= 0;
+  });
+  var html = '<div class="row-between" style="margin-bottom:16px"><h2 class="sec" style="margin:0">' + ico("ticket") + ' Mijn boekingen</h2>' +
+    '<label class="sr-only" for="search-input">Zoek op boekingsnummer of naam</label>' +
+    '<input class="search" id="search-input" type="search" placeholder="Zoek op nummer of naam…" value="' + esc(S.query) + '" data-field="query"></div>';
+  html += '<p class="note">Demo: je ziet hier alleen boekingen die in deze browser zijn gemaakt. In de live versie log je in of zoek je met je boekingsnummer plus e-mailadres.</p>';
+  if (!results.length) html += '<div class="empty">Geen boekingen gevonden.</div>';
+  html += '<div class="grid2">' + results.map(function (b) {
+    var tour = tourOf(b.tourId);
+    return '<div class="bcard"><div class="top"><div><h3>' + esc(tour ? tour.name : b.tourId) + '</h3><div class="ref">' + esc(b.ref) + " · " + esc(b.name) + "</div></div>" +
+      '<span class="badge b-' + b.status + '">' + STATUS[b.status] + "</span></div>" +
+      '<div class="info">' +
+      '<div class="li">' + ico("calendar") + " " + fmtDate(b.date) + " · " + b.time + "</div>" +
+      '<div class="li">' + ico("users") + " " + b.persons + (b.persons === 1 ? " persoon" : " personen") + "</div>" +
+      '<div class="li">' + ico("pin") + " " + esc(CONFIG.location) + "</div></div>" +
+      '<div class="foot"><span class="price">' + euro(calcPrice(b.tourId, b.persons, b.extras, b.discount)) + "</span>" +
+      (b.status !== "geannuleerd" ? '<button type="button" class="btn btn-danger" data-act="cancel:' + esc(b.ref) + '">' + ico("ban") + " Annuleer</button>" : "") +
+      "</div></div>";
+  }).join("") + "</div>";
+  return html;
+}
+
+/* ---------- Beheer ---------- */
+function renderAdmin() {
+  var active = S.bookings.filter(function (b) { return b.status !== "geannuleerd"; });
+  var revenue = active.reduce(function (s, b) { return s + calcPrice(b.tourId, b.persons, b.extras, b.discount); }, 0);
+  var seats = active.reduce(function (s, b) { return s + b.persons; }, 0);
+  var dates = upcomingDates();
+  var totalCap = Math.max(1, dates.length * CONFIG.times.length * CONFIG.capacity);
+  var occ = Math.round((seats / totalCap) * 100);
+
+  var html = '<h2 class="sec">' + ico("list") + " Beheer — boekingen & bezetting</h2>";
+  html += '<p class="note"><b>Demo-beheer zonder inlog.</b> Iedereen die deze pagina opent kan dit zien en wijzigen. ' +
+    "Vóór livegang moet Beheer achter een inlog en moeten boekingen in een echte database staan (zie STATUS.md). " +
+    "Omzet hieronder is de waarde van actieve boekingen, geen ontvangen betalingen.</p>";
+
+  html += '<div class="stats">' +
+    stat("ticket", String(active.length), "Actieve boekingen") +
+    stat("wallet", euro(revenue), "Waarde actief") +
+    stat("users", String(seats), "Plekken verkocht") +
+    stat("calendar", occ + "%", "Bezetting") + "</div>";
+
+  html += '<div class="card" style="margin-bottom:16px"><p class="lbl">Bezetting per dag</p>';
+  html += dates.length ? dates.map(function (d) {
+    var used = S.bookings.filter(function (b) { return b.date === d && b.status !== "geannuleerd"; })
+      .reduce(function (s, b) { return s + b.persons; }, 0);
+    var cap = CONFIG.times.length * CONFIG.capacity, pct = Math.round((used / cap) * 100);
+    return '<div class="occrow"><span class="d">' + fmtDateShort(d) + '</span><div class="bar"><i class="' + (pct >= 80 ? "hot" : "") + '" style="width:' + (used > 0 ? Math.max(pct, 6) : 0) + '%"></i></div><span class="c">' + used + "/" + cap + " plekken</span></div>";
+  }).join("") : '<p class="muted">Geen aankomende datums in de configuratie.</p>';
+  html += "</div>";
+
+  html += '<div class="tblwrap"><table><thead><tr><th>Klant</th><th>Tocht</th><th>Wanneer</th><th>Pers.</th><th>Bedrag</th><th>Status</th><th><span class="sr-only">Acties</span></th></tr></thead><tbody>';
+  if (!S.bookings.length) html += '<tr><td colspan="7" style="text-align:center;color:#52657A;padding:28px">Nog geen boekingen.</td></tr>';
+  html += S.bookings.map(function (b) {
+    var tour = tourOf(b.tourId);
+    var opt = Object.keys(STATUS).map(function (k) {
+      return '<option value="' + k + '"' + (b.status === k ? " selected" : "") + ">" + STATUS[k] + "</option>";
+    }).join("");
+    return "<tr>" +
+      '<td><div class="nm">' + esc(b.name) + '</div><div class="sub">' + esc(b.ref) + " · " + esc(b.email) + (b.phone ? " · " + esc(b.phone) : "") + "</div>" +
+      (b.remarks ? '<div class="sub">“' + esc(b.remarks) + '”</div>' : "") + "</td>" +
+      '<td class="muted">' + esc(tour ? tour.name : b.tourId) + "</td>" +
+      '<td class="muted">' + fmtDateShort(b.date) + " · " + b.time + "</td>" +
+      "<td><b>" + b.persons + "</b></td>" +
+      '<td><b style="color:var(--green)">' + euro(calcPrice(b.tourId, b.persons, b.extras, b.discount)) + "</b>" + (b.discount && CONFIG.discountPct > 0 ? '<span class="tag20">−' + CONFIG.discountPct + "%</span>" : "") + "</td>" +
+      '<td><label class="sr-only" for="st-' + esc(b.ref) + '">Status van ' + esc(b.ref) + '</label><select id="st-' + esc(b.ref) + '" class="status b-' + b.status + '" data-act="status:' + esc(b.ref) + '">' + opt + "</select></td>" +
+      '<td><button type="button" class="del" data-act="remove:' + esc(b.ref) + '" title="Verwijder boeking" aria-label="Verwijder boeking ' + esc(b.ref) + '">' + ico("trash") + "</button></td>" +
+      "</tr>";
+  }).join("");
+  html += "</tbody></table></div>";
+  return html;
+}
+function stat(icon, v, l) {
+  return '<div class="stat"><span class="ico">' + ico(icon) + '</span><div class="v">' + esc(v) + '</div><div class="l">' + esc(l) + "</div></div>";
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("[data-act]");
+  if (!t || t.disabled) return;
+  var parts = t.dataset.act.split(":"), act = parts[0], arg = parts.slice(1).join(":");
+
+  if (act === "view") { S.view = arg; }
+  else if (act === "tour") { S.tourId = arg; clampPersons(); }
+  else if (act === "date") { S.date = arg; S.time = null; }
+  else if (act === "time") { S.time = arg; clampPersons(); }
+  else if (act === "persons") {
+    var maxP = S.date && S.time ? left(S.date, S.time, S.tourId) : CONFIG.capacity;
+    S.persons = Math.min(Math.max(1, S.persons + parseInt(arg, 10)), Math.max(1, maxP));
+  }
+  else if (act === "extra") {
+    var i = S.extras.indexOf(arg);
+    if (i >= 0) S.extras.splice(i, 1); else S.extras.push(arg);
+  }
+  else if (act === "next") { S.step = Math.min(4, S.step + 1); S.err = ""; }
+  else if (act === "prev") { S.step = Math.max(1, S.step - 1); S.err = ""; }
+  else if (act === "place") {
+    /* Alles opnieuw controleren op het moment van bevestigen:
+       keuze compleet, gegevens geldig én nog genoeg plekken vrij. */
+    if (!S.tourId || !S.date || !S.time) {
+      S.err = "Kies eerst een tocht, datum en starttijd.";
+      S.step = !S.tourId ? 1 : 2;
+    } else if (!S.form.name.trim() || !/^\S+@\S+\.\S+$/.test(S.form.email.trim())) {
+      S.err = "Vul minimaal je naam en een geldig e-mailadres in.";
+    } else if (S.form.phone.trim() && !/^[+0-9][0-9\s\-()]{5,}$/.test(S.form.phone.trim())) {
+      S.err = "Dat telefoonnummer lijkt niet te kloppen. Laat het leeg of vul een geldig nummer in.";
+    } else if (S.persons > left(S.date, S.time, S.tourId)) {
+      S.err = "Er zijn nog maar " + left(S.date, S.time, S.tourId) + " plekken vrij op dit tijdstip. Pas het aantal personen of het tijdstip aan.";
+    } else {
+      S.err = "";
+      S.placed = {
+        ref: makeRef(S.bookings), tourId: S.tourId, date: S.date, time: S.time,
+        persons: S.persons, extras: S.extras.slice(), discount: CONFIG.discountPct > 0,
+        name: S.form.name.trim(), email: S.form.email.trim(), phone: S.form.phone.trim(),
+        remarks: S.form.remarks.trim(), status: "nieuw", createdAt: new Date().toISOString()
+      };
+      S.bookings.unshift(S.placed);
+      save();
+    }
+  }
+  else if (act === "newbooking") {
+    S.placed = null; S.step = 1; S.tourId = null; S.date = null; S.time = null;
+    S.persons = 2; S.extras = []; S.err = "";
+    S.form = { name: "", email: "", phone: "", remarks: "" };
+  }
+  else if (act === "cancel") {
+    var bc = S.bookings.find(function (b) { return b.ref === arg; });
+    if (bc && window.confirm("Boeking " + arg + " annuleren?")) {
+      bc.status = "geannuleerd";
+      save();
+    }
+  }
+  else if (act === "remove") {
+    if (window.confirm("Boeking " + arg + " definitief verwijderen? Dit kan niet ongedaan worden gemaakt.")) {
+      S.bookings = S.bookings.filter(function (b) { return b.ref !== arg; });
+      save();
+    }
+  }
+  render();
+});
+
+document.addEventListener("input", function (e) {
+  var f = e.target.dataset && e.target.dataset.field;
+  if (!f) return;
+  if (f === "query") {
+    S.query = e.target.value;
+    render(true); /* live filteren, focus blijft in het zoekveld */
+  } else if (f.indexOf("form.") === 0) {
+    S.form[f.slice(5)] = e.target.value;
+    /* geen re-render tijdens typen: houd focus vast */
+  }
+});
+
+document.addEventListener("change", function (e) {
+  var t = e.target.closest("[data-act]");
+  if (t && t.dataset.act.indexOf("status:") === 0) {
+    var ref = t.dataset.act.slice("status:".length);
+    S.bookings.forEach(function (b) { if (b.ref === ref) b.status = e.target.value; });
+    save();
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
