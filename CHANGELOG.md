@@ -93,3 +93,19 @@ echte datums/tijden en contactgegevens van Ton.
   kalenderkleuren en starttijden; zonder koppeling valt hij terug op
   demo-beschikbaarheid met een melding op de pagina.
 - Testevents in Bens testagenda: 6 feb 2027 vol, 7 feb en 13 feb deels.
+
+## 22 december 2026 — fase 2a + fase 3-schrijven (testagenda)
+
+- D1-database `boekingen-ton-v2` aangemaakt en als binding `DB`
+  gekoppeld aan het Pages-project (production + preview).
+- Worker-API: `POST /api/bookings` (server-validatie, overlapcheck
+  tegen database én agenda), `POST /api/bookings/lookup` en
+  `POST /api/bookings/cancel` (alleen eigen boeking, ref + e-mail).
+  `/api/availability` geeft nu agenda-bezet plus database-boekingen.
+- Agenda-schrijven via Google service-account zodra
+  `GOOGLE_SA_EMAIL`, `GOOGLE_SA_PRIVATE_KEY` en `GOOGLE_CALENDAR_ID`
+  als secrets zijn ingesteld: boeking maakt event, annulering
+  verwijdert het. Zonder die secrets wordt de boeking wel in de
+  database opgeslagen (agendaStatus "niet-gekoppeld").
+- Frontend boekt, zoekt en annuleert via de API; demo-boekingen
+  blijven lokaal voor de beheer-demo (fase 2b: login + echte lijst).

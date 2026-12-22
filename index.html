@@ -504,7 +504,7 @@ function renderMaatwerk() {
 var MONTHS_FULL = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 function agendaStatusHTML() {
   var txt = S.agendaStatus === "live"
-    ? "Beschikbaarheid live uit de Google Agenda (testagenda van Ben)."
+    ? "Beschikbaarheid live uit de Google Agenda (testagenda van Ben). Boekingen worden echt opgeslagen."
     : S.agendaStatus === "laden"
       ? "Beschikbaarheid wordt opgehaald uit de Google Agenda…"
       : "Google Agenda nog niet gekoppeld: je ziet demo-beschikbaarheid.";
@@ -791,21 +791,43 @@ document.addEventListener("click", function (e) {
       S.err = "Controleer de groep: maximaal " + CONFIG.maxPassengers + " passagiers en vul de leeftijden van de kinderen in."; S.step = 2;
     } else if (!S.form.name.trim() || !/^\S+@\S+\.\S+$/.test(S.form.email.trim())) {
       S.err = "Vul minimaal je naam en een geldig e-mailadres in.";
-    } else if (S.form.phone.trim() && !/^[+0-9][0-9\s\-()]{5,}$/.test(S.form.phone.trim())) {
-      S.err = "Dat telefoonnummer lijkt niet te kloppen. Laat het leeg of vul een geldig nummer in.";
+    } else if (!/^[+0-9][0-9\s\-()]{5,}$/.test(S.form.phone.trim())) {
+      S.err = "Vul een geldig telefoonnummer in, zodat Ton je kan bereiken.";
+    } else if (S.busy) {
+      S.err = "Bezig met boeken…";
     } else {
       S.err = "";
-      S.placed = {
-        ref: makeRef(S.bookings), date: S.date, time: S.time, hours: S.hours,
-        adults: S.adults, children: S.children,
-        ages: S.ages.slice(0, S.children).map(function (a) { return Number(a); }),
-        price: S.hours * CONFIG.pricePerHour, agreedReason: "",
-        name: S.form.name.trim(), email: S.form.email.trim(), phone: S.form.phone.trim(),
-        remarks: S.form.remarks.trim(), status: "nieuw", cancelReason: "",
-        createdAt: new Date().toISOString()
-      };
-      S.bookings.unshift(S.placed);
-      save();
+      S.busy = true;
+      render();
+      fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: S.date, time: S.time, hours: S.hours,
+          adults: S.adults, children: S.children,
+          ages: S.ages.slice(0, S.children).map(function (a) { return Number(a); }),
+          name: S.form.name.trim(), email: S.form.email.trim(),
+          phone: S.form.phone.trim(), remarks: S.form.remarks.trim()
+        })
+      }).then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+        .then(function (res) {
+          S.busy = false;
+          if (res.data && res.data.ok) {
+            S.placed = res.data.booking;
+            S.placed.agreedReason = "";
+            S.placed.cancelReason = "";
+            refreshAvailability();
+          } else {
+            S.err = (res.data && res.data.error) || "Boeken mislukt, probeer het opnieuw.";
+            if (res.status === 409) { S.step = 1; S.time = null; refreshAvailability(); }
+          }
+          render();
+        }).catch(function () {
+          S.busy = false;
+          S.err = "Boeken mislukt door een verbindingsfout, probeer het opnieuw.";
+          render();
+        });
+      return;
     }
   }
   else if (act === "newbooking") {
@@ -815,19 +837,58 @@ document.addEventListener("click", function (e) {
   }
   else if (act === "lookup") {
     var ref = S.lookup.ref.trim().toUpperCase(), email = S.lookup.email.trim().toLowerCase();
-    var found = S.bookings.find(function (b) {
+    var demo = S.bookings.find(function (b) {
       return b.ref.toUpperCase() === ref && b.email.toLowerCase() === email;
     });
-    S.lookup.searched = true;
-    S.lookup.result = found || null;
-    S.lookup.err = found ? "" : "Geen boeking gevonden met dit nummer en e-mailadres. Controleer beide en probeer het opnieuw.";
+    if (demo && ref.indexOf("VLK-DEMO") === 0) {
+      S.lookup.searched = true;
+      S.lookup.result = demo;
+      S.lookup.err = "";
+    } else {
+      fetch("/api/bookings/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ref: ref, email: email })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        S.lookup.searched = true;
+        S.lookup.result = data && data.ok ? data.booking : null;
+        S.lookup.err = data && data.ok ? "" :
+          "Geen boeking gevonden met dit nummer en e-mailadres. Controleer beide en probeer het opnieuw.";
+        render();
+      }).catch(function () {
+        S.lookup.searched = true;
+        S.lookup.result = null;
+        S.lookup.err = "Opzoeken mislukt door een verbindingsfout, probeer het opnieuw.";
+        render();
+      });
+      return;
+    }
   }
   else if (act === "cancel-own") {
     var own = S.lookup.result;
-    if (own && window.confirm("Je boeking " + own.ref + " annuleren? In de live versie krijgt Ton hier automatisch een mail over en jij een bevestiging.")) {
-      own.status = "geannuleerd";
-      own.cancelReason = "Geannuleerd door klant";
-      save();
+    if (own && window.confirm("Je boeking " + own.ref + " annuleren? Het tijdvak komt dan weer vrij in de agenda.")) {
+      if (own.ref.indexOf("VLK-DEMO") === 0) {
+        own.status = "geannuleerd";
+        own.cancelReason = "Geannuleerd door klant (demo)";
+        save();
+      } else {
+        fetch("/api/bookings/cancel", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: own.ref, email: S.lookup.email.trim() })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data && data.ok) {
+            S.lookup.result = data.booking;
+            refreshAvailability();
+          } else {
+            window.alert((data && data.error) || "Annuleren mislukt, probeer het opnieuw.");
+          }
+          render();
+        }).catch(function () {
+          window.alert("Annuleren mislukt door een verbindingsfout, probeer het opnieuw.");
+        });
+        return;
+      }
     }
   }
   else if (act === "cancel") {
@@ -895,16 +956,20 @@ document.addEventListener("change", function (e) {
   }
 });
 
+function refreshAvailability() {
+  if (typeof fetch !== "function") return;
+  fetch("/api/availability", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+    if (data && data.ok && Array.isArray(data.busy)) {
+      S.agendaBusy = data.busy;
+      S.agendaStatus = "live";
+    } else {
+      S.agendaStatus = "demo";
+    }
+    render();
+  }).catch(function () { S.agendaStatus = "demo"; render(); });
+}
 render();
-if (typeof fetch === "function") fetch("/api/availability", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
-  if (data && data.ok && Array.isArray(data.busy)) {
-    S.agendaBusy = data.busy;
-    S.agendaStatus = "live";
-  } else {
-    S.agendaStatus = "demo";
-  }
-  render();
-}).catch(function () { S.agendaStatus = "demo"; render(); });
+refreshAvailability();
 </script>
 </body>
 </html>
