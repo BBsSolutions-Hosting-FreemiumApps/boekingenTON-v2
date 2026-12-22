@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>De Vlerk — Rij- en vaartocht Nijmegen | Boek je rit</title>
-<meta name="description" content="Boek een rij- en vaartocht van een uur in Nijmegen bij De Vlerk. Vaste prijs € 125 per rit, maximaal 4 passagiers." />
+<title>De Vlerk — Rij- en vaartocht Nijmegen | Boek je blok</title>
+<meta name="description" content="Boek een rij- en vaartocht in Nijmegen bij De Vlerk: donderdag t/m zondag tussen 12:00 en 17:00, blokken van 3, 4 of 5 uur à € 125 per uur, maximaal 4 passagiers." />
 <meta name="theme-color" content="#1E3A3A" />
 <meta property="og:title" content="De Vlerk — Rij- en vaartocht Nijmegen" />
-<meta property="og:description" content="Een uur rijden en varen in Nijmegen. Vaste prijs € 125 per rit, maximaal 4 passagiers." />
+<meta property="og:description" content="Rijden en varen in Nijmegen, do t/m zo 12:00-17:00. Blokken van 3-5 uur à € 125 per uur, maximaal 4 passagiers." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='5' r='3'/%3E%3Cline x1='12' y1='22' x2='12' y2='8'/%3E%3Cpath d='M5 12H2a10 10 0 0 0 20 0h-3'/%3E%3C/svg%3E" />
 <style>
@@ -182,6 +182,29 @@
 
   footer { border-top: 1px solid var(--line); background: #fff; padding: 14px 0; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
   .wznav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; gap: 12px; }
+  .calhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .calhead h3 { font-size: 16px; font-weight: 900; color: var(--green); text-transform: capitalize; }
+  .calnav { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; display: grid; place-items: center; color: var(--green); font-family: inherit; }
+  .calnav[disabled] { opacity: .35; cursor: not-allowed; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .dow { text-align: center; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 2px 0; }
+  .day { border: 2px solid transparent; border-radius: 12px; padding: 8px 2px 7px; text-align: center; font-family: inherit; background: #EEF2F7; color: var(--muted); min-height: 58px; }
+  .day .dn { display: block; font-size: 15px; font-weight: 900; line-height: 1.15; }
+  .day .dl { display: block; font-size: 10.5px; font-weight: 800; margin-top: 2px; }
+  .day.free { background: #DCFCE7; color: #14532D; cursor: pointer; }
+  .day.free:hover { border-color: #16A34A; }
+  .day.part { background: #FEF3C7; color: #78350F; }
+  .day.full { background: #FECACA; color: #7F1D1D; }
+  .day.closed { background: #EEF2F7; color: #94A3B8; }
+  .day.sel { border-color: var(--orange-dark); box-shadow: 0 0 0 2px #FDBA74 inset; }
+  .day[disabled] { cursor: not-allowed; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--slate); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .legend .lg-free { background: #DCFCE7; border: 1px solid #16A34A; }
+  .legend .lg-part { background: #FEF3C7; border: 1px solid #D97706; }
+  .legend .lg-full { background: #FECACA; border: 1px solid #DC2626; }
+  .legend .lg-closed { background: #EEF2F7; border: 1px solid #CBD5E1; }
 </style>
 </head>
 <body>
@@ -207,32 +230,32 @@
 "use strict";
 
 /* =====================================================================
-   CONFIG — fase 1 demo op basis van Tons feedback (22 dec 2026)
-   Eén product: rij- en vaartocht van 1 uur in Nijmegen, vaste prijs
-   € 125 per rit ongeacht het aantal passagiers (max. 4 in totaal).
-   Datums/tijden hieronder zijn nog demo-data. Contactgegevens voor
-   maatwerk invullen zodra Ton ze bevestigt. Zie STATUS.md.
+   CONFIG — demo, bijgewerkt 22 dec 2026 op aanwijzing van Ben
+   Boekbaar: donderdag t/m zondag, tussen 12:00 en 17:00, in blokken
+   van 3, 4 of 5 uur à € 125 per uur, max. 4 passagiers.
+   (Dagen zelf ingevuld: do t/m zo. Ton moet dit nog bevestigen, net als
+   opstapplaats en contactgegevens voor maatwerk.) Zie STATUS.md.
    ===================================================================== */
 var CONFIG = {
   productName: "Rij- en vaartocht Nijmegen",
-  durationMinutes: 60,
-  bufferMinutes: 30,            /* pauze/omlooptijd na elke rit (bevestigen) */
-  price: 125,                   /* vaste prijs per rit */
-  maxPassengers: 4,             /* volwassenen + kinderen samen (bevestigen) */
+  openDays: [4, 5, 6, 0],       /* do, vr, za, zo (0 = zondag) */
+  windowStart: 12,              /* 12:00 */
+  windowEnd: 17,                /* 17:00 */
+  durations: [3, 4, 5],         /* boekbare blokken in uren */
+  pricePerHour: 125,
+  maxPassengers: 4,
   location: "Spiegelwaal, Turennesingel, Nijmegen",
   contactEmail: "",             /* TODO: Tons e-mailadres voor maatwerk */
   contactPhone: "",             /* TODO: Tons telefoonnummer voor maatwerk */
-  storageKey: "devlerk_bookings_v3",
-  dates: ["2027-02-05","2027-02-06","2027-02-07","2027-02-12","2027-02-13","2027-02-14","2027-02-20","2027-02-21","2027-02-27","2027-02-28"],
-  times: ["13:00", "14:30", "16:00"]
+  storageKey: "devlerk_bookings_v4"
 };
 var STATUS = {
   nieuw: "Nieuw", bevestigd: "Bevestigd", afgerond: "Afgerond", geannuleerd: "Geannuleerd"
 };
 var SEED = [
-  { ref: "VLK-DEMO1", date: "2027-02-06", time: "13:00", adults: 2, children: 2, ages: [7, 10], price: 125, agreedReason: "", name: "Familie Jansen (demo)", email: "demo@voorbeeld.nl", phone: "06-12345678", remarks: "", status: "bevestigd", cancelReason: "", createdAt: "2026-12-20T10:00:00.000Z" },
-  { ref: "VLK-DEMO2", date: "2027-02-07", time: "14:30", adults: 2, children: 0, ages: [], price: 125, agreedReason: "", name: "Sanne de Vries (demo)", email: "demo2@voorbeeld.nl", phone: "06-87654321", remarks: "Verjaardagsuitje", status: "nieuw", cancelReason: "", createdAt: "2026-12-21T14:30:00.000Z" },
-  { ref: "VLK-DEMO3", date: "2027-02-13", time: "16:00", adults: 4, children: 0, ages: [], price: 100, agreedReason: "Afgesproken prijs (demo)", name: "Team Kantoor Nijmegen (demo)", email: "demo3@voorbeeld.nl", phone: "024-5551234", remarks: "Bedrijfsuitje, graag factuur", status: "nieuw", cancelReason: "", createdAt: "2026-12-22T09:12:00.000Z" }
+  { ref: "VLK-DEMO1", date: "2027-02-06", time: "12:00", hours: 5, adults: 2, children: 2, ages: [7, 10], price: 625, agreedReason: "", name: "Familie Jansen (demo)", email: "demo@voorbeeld.nl", phone: "06-12345678", remarks: "", status: "bevestigd", cancelReason: "", createdAt: "2026-12-20T10:00:00.000Z" },
+  { ref: "VLK-DEMO2", date: "2027-02-07", time: "12:00", hours: 3, adults: 2, children: 0, ages: [], price: 375, agreedReason: "", name: "Sanne de Vries (demo)", email: "demo2@voorbeeld.nl", phone: "06-87654321", remarks: "Verjaardagsuitje", status: "nieuw", cancelReason: "", createdAt: "2026-12-21T14:30:00.000Z" },
+  { ref: "VLK-DEMO3", date: "2027-02-13", time: "14:00", hours: 3, adults: 4, children: 0, ages: [], price: 300, agreedReason: "Afgesproken prijs (demo)", name: "Team Kantoor Nijmegen (demo)", email: "demo3@voorbeeld.nl", phone: "024-5551234", remarks: "Bedrijfsuitje, graag factuur", status: "nieuw", cancelReason: "", createdAt: "2026-12-22T09:12:00.000Z" }
 ];
 
 /* ============ ICONS ============ */
@@ -282,8 +305,8 @@ function minutes(time) {
   var p = String(time).split(":");
   return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
 }
-function endTime(time) {
-  var m = minutes(time) + CONFIG.durationMinutes;
+function endTime(time, hours) {
+  var m = minutes(time) + (hours || 3) * 60;
   var h = Math.floor(m / 60) % 24, mm = m % 60;
   return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
 }
@@ -296,9 +319,25 @@ function makeRef(existing) {
   } while (tries < 50 && existing.some(function (b) { return b.ref === ref; }));
   return ref;
 }
-function upcomingDates() {
-  var today = new Date(); today.setHours(0, 0, 0, 0);
-  return CONFIG.dates.filter(function (iso) { return new Date(iso + "T00:00:00") >= today; });
+function isoOf(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isOpenDay(iso) {
+  return CONFIG.openDays.indexOf(new Date(iso + "T00:00:00").getDay()) !== -1;
+}
+function upcomingDates(days) {
+  var out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+  for (var i = 0; i < (days || 56); i++) {
+    var iso = isoOf(d);
+    if (isOpenDay(iso)) out.push(iso);
+    d.setDate(d.getDate() + 1);
+  }
+  return out;
+}
+function startTimes(hours) {
+  var out = [];
+  for (var h = CONFIG.windowStart; h + hours <= CONFIG.windowEnd; h++) out.push(String(h).padStart(2, "0") + ":00");
+  return out;
 }
 function groupLabel(b) {
   var s = b.adults + (b.adults === 1 ? " volwassene" : " volwassenen");
@@ -320,7 +359,8 @@ function sanitize(list) {
       ref: b.ref, date: b.date, time: b.time,
       adults: Math.floor(b.adults), children: children,
       ages: Array.isArray(b.ages) ? b.ages.slice(0, children).map(function (a) { return Math.floor(a); }) : [],
-      price: isFinite(b.price) && b.price >= 0 ? Number(b.price) : CONFIG.price,
+      hours: CONFIG.durations.indexOf(Math.floor(b.hours)) !== -1 ? Math.floor(b.hours) : 3,
+      price: isFinite(b.price) && b.price >= 0 ? Number(b.price) : CONFIG.pricePerHour * (CONFIG.durations.indexOf(Math.floor(b.hours)) !== -1 ? Math.floor(b.hours) : 3),
       agreedReason: String(b.agreedReason || ""),
       name: String(b.name || ""), email: String(b.email || ""),
       phone: String(b.phone || ""), remarks: String(b.remarks || ""),
@@ -345,7 +385,7 @@ function loadBookings() {
 var S = {
   view: "boeken",
   bookings: loadBookings(),
-  step: 1, date: null, time: null,
+  step: 1, date: null, time: null, hours: 3, calOffset: 0,
   adults: 2, children: 0, ages: [],
   form: { name: "", email: "", phone: "", remarks: "" },
   placed: null, err: "",
@@ -353,14 +393,34 @@ var S = {
 };
 function save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S.bookings)); } catch (e) {} }
 
-/* Eén voertuig: een tijdslot is bezet zodra er een actieve boeking
-   overlapt met rit + buffer. */
-function slotTaken(date, time) {
-  var start = minutes(time), span = CONFIG.durationMinutes + CONFIG.bufferMinutes;
+/* Eén voertuig: een blok is bezet zodra een actieve boeking overlapt. */
+function slotTaken(date, time, hours) {
+  var start = minutes(time), end = start + (hours || S.hours) * 60;
   return S.bookings.some(function (b) {
     if (b.date !== date || b.status === "geannuleerd") return false;
-    return Math.abs(minutes(b.time) - start) < span;
+    var bs = minutes(b.time), be = bs + b.hours * 60;
+    return start < be && bs < end;
   });
+}
+/* Vrije uren op een dag binnen 12:00-17:00, op basis van actieve boekingen. */
+function dayInfo(iso) {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  if (!isOpenDay(iso) || new Date(iso + "T00:00:00") < today) return { kind: "closed", free: 0, label: "gesloten" };
+  var busy = S.bookings.filter(function (b) { return b.date === iso && b.status !== "geannuleerd"; })
+    .map(function (b) { return [minutes(b.time) / 60, minutes(b.time) / 60 + b.hours]; })
+    .sort(function (a, b) { return a[0] - b[0]; });
+  var free = 0, cursor = CONFIG.windowStart, largest = 0;
+  busy.forEach(function (iv) {
+    var gap = Math.max(0, Math.min(iv[0], CONFIG.windowEnd) - cursor);
+    free += gap; largest = Math.max(largest, gap);
+    cursor = Math.max(cursor, iv[1]);
+  });
+  var tail = Math.max(0, CONFIG.windowEnd - cursor);
+  free += tail; largest = Math.max(largest, tail);
+  if (free <= 0) return { kind: "full", free: 0, largest: 0, label: "vol" };
+  if (largest >= Math.min.apply(null, CONFIG.durations))
+    return { kind: "free", free: free, largest: largest, label: free + " uur vrij" };
+  return { kind: "part", free: free, largest: largest, label: "nog " + free + " uur vrij" };
 }
 function totalPassengers() { return S.adults + S.children; }
 function agesValid() {
@@ -391,13 +451,15 @@ function render() {
 }
 
 function renderHero() {
-  return '<section class="hero"><div class="kicker">Eén uur rijden én varen</div>' +
+  return '<section class="hero"><div class="kicker">Rijden én varen in Nijmegen</div>' +
     "<h2>" + esc(CONFIG.productName) + "</h2>" +
     "<p>Stap aan boord van de amfibieboot: over land door Nijmegen en het water in. " +
-    "Je boekt het hele voertuig voor één uur, voor een vaste prijs — ongeacht of je met z'n tweeën bent of met vier.</p>" +
+    "Je boekt het hele voertuig in een blok van 3, 4 of 5 uur — de prijs is per uur, " +
+    "ongeacht of je met z'n tweeën bent of met vier.</p>" +
     '<div class="facts">' +
-    '<span class="fact">' + ico("clock") + " 1 uur</span>" +
-    '<span class="fact">' + ico("tag") + " <b>" + euro(CONFIG.price) + "</b> per rit</span>" +
+    '<span class="fact">' + ico("calendar") + " do t/m zo</span>" +
+    '<span class="fact">' + ico("clock") + " 12:00 – 17:00 · blok 3–5 uur</span>" +
+    '<span class="fact">' + ico("tag") + " <b>" + euro(CONFIG.pricePerHour) + "</b> per uur</span>" +
     '<span class="fact">' + ico("users") + " max. " + CONFIG.maxPassengers + " passagiers</span>" +
     '<span class="fact">' + ico("pin") + " " + esc(CONFIG.location) + "</span>" +
     "</div></section>";
@@ -407,12 +469,46 @@ function renderMaatwerk() {
   var actions = "";
   if (CONFIG.contactEmail) actions += '<a class="btn btn-dark btn-small" href="mailto:' + esc(CONFIG.contactEmail) + '?subject=' + encodeURIComponent("Maatwerk rij- en vaartocht") + '">' + ico("mail") + " Mail Ton</a>";
   if (CONFIG.contactPhone) actions += '<a class="btn btn-ghost btn-small" href="tel:' + esc(CONFIG.contactPhone.replace(/\s/g, "")) + '">' + ico("phone") + " Bel " + esc(CONFIG.contactPhone) + "</a>";
-  return '<section class="maatwerk"><h3>Andere plaats of langer varen?</h3>' +
-    "<p>Dat kan als maatwerk. Een andere opstapplaats, een langere tocht of een speciale gelegenheid " +
+  return '<section class="maatwerk"><h3>Andere dag, plaats of langer varen?</h3>' +
+    "<p>Dat kan als maatwerk. Buiten donderdag t/m zondag 12:00–17:00, een andere opstapplaats of een speciale gelegenheid " +
     "spreken we persoonlijk af via mail of telefoon — daar hoort geen vaste prijs of vast tijdslot bij.</p>" +
     (actions ? '<div class="actions">' + actions + "</div>"
              : '<p class="hint">Contactgegevens voor maatwerk worden hier toegevoegd zodra Ton ze bevestigt.</p>') +
     "</section>";
+}
+
+/* ---------- Kalender met kleuren: vrij / deels / vol / gesloten ---------- */
+var MONTHS_FULL = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+function renderCalendar(clickable) {
+  var base = new Date(); base.setDate(1); base.setHours(0, 0, 0, 0);
+  base.setMonth(base.getMonth() + S.calOffset);
+  var year = base.getFullYear(), month = base.getMonth();
+  var first = new Date(year, month, 1);
+  var lead = (first.getDay() + 6) % 7; /* maandag eerst */
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var html = '<div class="calhead"><button type="button" class="calnav" data-act="cal:-1" aria-label="Vorige maand"' + (S.calOffset <= 0 ? " disabled" : "") + ">" + ico("chevleft") + "</button>" +
+    "<h3>" + MONTHS_FULL[month] + " " + year + "</h3>" +
+    '<button type="button" class="calnav" data-act="cal:1" aria-label="Volgende maand"' + (S.calOffset >= 3 ? " disabled" : "") + ">" + ico("chevright") + "</button></div>";
+  html += '<div class="cal" role="group" aria-label="Kalender ' + MONTHS_FULL[month] + " " + year + '">';
+  html += ["ma","di","wo","do","vr","za","zo"].map(function (d) { return '<div class="dow">' + d + "</div>"; }).join("");
+  for (var i = 0; i < lead; i++) html += "<div></div>";
+  for (var d = 1; d <= daysInMonth; d++) {
+    var iso = isoOf(new Date(year, month, d));
+    var info = dayInfo(iso);
+    var sel = S.date === iso;
+    var canPick = clickable && info.kind === "free";
+    html += '<button type="button" class="day ' + info.kind + (sel ? " sel" : "") + '"' +
+      (canPick ? ' data-act="date:' + iso + '" aria-pressed="' + sel + '"' : " disabled") +
+      ' aria-label="' + fmtDate(iso) + ": " + info.label + '">' +
+      '<span class="dn">' + d + '</span><span class="dl">' + info.label + "</span></button>";
+  }
+  html += "</div>";
+  html += '<div class="legend">' +
+    '<span><i class="lg-free"></i> Boekbaar (blok past)</span>' +
+    '<span><i class="lg-part"></i> Deels bezet, te weinig uren over</span>' +
+    '<span><i class="lg-full"></i> Volgeboekt</span>' +
+    '<span><i class="lg-closed"></i> Gesloten (ma–wo)</span></div>';
+  return html;
 }
 
 /* ---------- Wizard ---------- */
@@ -420,7 +516,6 @@ var STEP_LABELS = ["Datum & tijd", "Groep", "Gegevens"];
 
 function renderWizard() {
   var html = renderHero();
-  var dates = upcomingDates();
 
   html += '<ol class="steps" aria-label="Voortgang boeking">' + STEP_LABELS.map(function (l, i) {
     var n = i + 1, cls = S.step === n ? "on" : (S.step > n ? "done" : "");
@@ -430,25 +525,24 @@ function renderWizard() {
 
   if (S.step === 1) {
     html += '<div class="card">';
-    if (!dates.length) {
-      html += '<p class="lbl">Op dit moment zijn er geen boekbare datums.</p>' +
-        '<p class="muted">Er staan nog geen nieuwe ritten gepland. Probeer het later opnieuw, of vraag maatwerk aan.</p>';
-    } else {
-      html += '<p class="lbl" id="date-lbl">Kies een datum</p><div class="chips" role="group" aria-labelledby="date-lbl">' + dates.map(function (d) {
-        var anyFree = CONFIG.times.some(function (t) { return !slotTaken(d, t); });
-        var sel = S.date === d;
-        return '<button type="button" class="chip ' + (sel ? "sel" : "") + '" data-act="date:' + d + '" aria-pressed="' + sel + '"' +
-          (anyFree ? "" : " disabled") + ">" + fmtDateShort(d) + "</button>";
+    html += '<p class="lbl" id="dur-lbl">Hoe lang willen jullie mee?</p><div class="chips" role="group" aria-labelledby="dur-lbl">' +
+      CONFIG.durations.map(function (h) {
+        var sel = S.hours === h;
+        return '<button type="button" class="chip ' + (sel ? "sel" : "") + '" data-act="hours:' + h + '" aria-pressed="' + sel + '">' +
+          h + " uur · " + euro(h * CONFIG.pricePerHour) + "</button>";
       }).join("") + "</div>";
-      if (S.date) {
-        html += '<p class="lbl" id="time-lbl" style="margin-top:18px">Kies een starttijd</p><div class="slots" role="group" aria-labelledby="time-lbl">' + CONFIG.times.map(function (t) {
-          var taken = slotTaken(S.date, t), sel = S.time === t;
+    html += '<p class="lbl" style="margin-top:18px">Kies een dag (donderdag t/m zondag, 12:00–17:00)</p>';
+    html += renderCalendar(true);
+    if (S.date) {
+      var starts = startTimes(S.hours);
+      html += '<p class="lbl" id="time-lbl" style="margin-top:18px">Starttijd op ' + fmtDate(S.date) + " (" + S.hours + " uur)</p>" +
+        '<div class="slots" role="group" aria-labelledby="time-lbl">' + starts.map(function (t) {
+          var taken = slotTaken(S.date, t, S.hours), sel = S.time === t;
           return '<button type="button" class="slot ' + (sel ? "sel" : "") + '" data-act="time:' + t + '" aria-pressed="' + sel + '"' + (taken ? " disabled" : "") + ">" +
-            '<span class="t">' + ico("clock") + " " + t + " – " + endTime(t) + "</span>" +
+            '<span class="t">' + ico("clock") + " " + t + " – " + endTime(t, S.hours) + "</span>" +
             '<span class="free' + (taken ? " full" : "") + '">' + (taken ? "Bezet" : "Beschikbaar") + "</span></button>";
         }).join("") + "</div>";
-        html += '<p class="hint">Je boekt het hele voertuig. Per tijdslot is er dus één boeking mogelijk.</p>';
-      }
+      html += '<p class="hint">Je boekt het hele voertuig voor dit blok. Er kan dus één boeking tegelijk.</p>';
     }
     html += "</div>";
   }
@@ -515,11 +609,11 @@ function fieldHTML(id, label, type, field, value, ph, autocomplete, required) {
 
 function renderSummary() {
   var html = '<aside class="summary" aria-label="Samenvatting van je boeking"><h3>' + esc(CONFIG.productName) + "</h3>";
-  html += '<div class="li">' + ico("calendar") + " " + fmtDate(S.date) + " · " + S.time + " – " + endTime(S.time) + "</div>";
+  html += '<div class="li">' + ico("calendar") + " " + fmtDate(S.date) + " · " + S.time + " – " + endTime(S.time, S.hours) + " (" + S.hours + " uur)</div>";
   html += '<div class="li">' + ico("pin") + " " + esc(CONFIG.location) + "</div>";
   html += '<div class="li">' + ico("users") + " " + esc(groupLabel({ adults: S.adults, children: S.children, ages: S.ages.slice(0, S.children) })) + "</div>";
-  html += "<hr><div>Vaste prijs per rit, ongeacht het aantal passagiers.</div>";
-  html += '<div class="tot"><b>Totaal</b><span>' + euro(CONFIG.price) + "</span></div></aside>";
+  html += "<hr><div>" + S.hours + " uur × " + euro(CONFIG.pricePerHour) + " per uur, ongeacht het aantal passagiers.</div>";
+  html += '<div class="tot"><b>Totaal</b><span>' + euro(S.hours * CONFIG.pricePerHour) + "</span></div></aside>";
   return html;
 }
 
@@ -531,7 +625,7 @@ function renderConfirm() {
     ". Zorg dat je 15 minuten van tevoren aanwezig bent.</p>" +
     '<div class="box">' +
     krow("Boekingsnummer", b.ref, true) + krow("Tocht", CONFIG.productName) +
-    krow("Datum & tijd", fmtDate(b.date) + " · " + b.time + " – " + endTime(b.time)) +
+    krow("Datum & tijd", fmtDate(b.date) + " · " + b.time + " – " + endTime(b.time, b.hours) + " (" + b.hours + " uur)") +
     krow("Groep", groupLabel(b)) + krow("Totaal", euro(b.price), true) +
     "</div>" +
     '<p style="margin-top:14px">Bewaar je boekingsnummer. Daarmee zie je alleen je eigen boeking terug onder "Mijn boeking". ' +
@@ -560,7 +654,7 @@ function renderLookup() {
     html += '<div class="bcard lookup"><div class="top"><div><h3>' + esc(CONFIG.productName) + '</h3><div class="ref">' + esc(b.ref) + " · " + esc(b.name) + "</div></div>" +
       '<span class="badge b-' + b.status + '">' + STATUS[b.status] + "</span></div>" +
       '<div class="info">' +
-      '<div class="li">' + ico("calendar") + " " + fmtDate(b.date) + " · " + b.time + " – " + endTime(b.time) + "</div>" +
+      '<div class="li">' + ico("calendar") + " " + fmtDate(b.date) + " · " + b.time + " – " + endTime(b.time, b.hours) + "</div>" +
       '<div class="li">' + ico("users") + " " + esc(groupLabel(b)) + "</div>" +
       '<div class="li">' + ico("pin") + " " + esc(CONFIG.location) + "</div>" +
       (b.status === "geannuleerd" && b.cancelReason ? '<div class="li">' + ico("ban") + " Reden: " + esc(b.cancelReason) + "</div>" : "") +
@@ -577,12 +671,11 @@ function renderAdmin() {
   var active = S.bookings.filter(function (b) { return b.status !== "geannuleerd"; });
   var revenue = active.reduce(function (s, b) { return s + b.price; }, 0);
   var passengers = active.reduce(function (s, b) { return s + b.adults + b.children; }, 0);
-  var dates = upcomingDates();
-  var totalSlots = Math.max(1, dates.length * CONFIG.times.length);
-  var takenSlots = dates.reduce(function (s, d) {
-    return s + CONFIG.times.filter(function (t) { return slotTaken(d, t); }).length;
-  }, 0);
-  var occ = Math.round((takenSlots / totalSlots) * 100);
+  var dates = upcomingDates(28);
+  var capHours = Math.max(1, dates.length * (CONFIG.windowEnd - CONFIG.windowStart));
+  var bookedHours = active.filter(function (b) { return dates.indexOf(b.date) !== -1; })
+    .reduce(function (sum, b) { return sum + b.hours; }, 0);
+  var occ = Math.round((bookedHours / capHours) * 100);
 
   var html = '<h2 class="sec">' + ico("list") + " Beheer — boekingen & bezetting</h2>";
   html += '<p class="note"><b>Demo-beheer zonder inlog.</b> In de live versie is dit een aparte omgeving achter inlog, alleen voor Ton, ' +
@@ -593,14 +686,11 @@ function renderAdmin() {
     stat("ticket", String(active.length), "Actieve boekingen") +
     stat("wallet", euro(revenue), "Waarde actief") +
     stat("users", String(passengers), "Passagiers") +
-    stat("calendar", occ + "%", "Tijdsloten bezet") + "</div>";
+    stat("calendar", occ + "%", "Uren bezet (4 weken)") + "</div>";
 
-  html += '<div class="card" style="margin-bottom:16px"><p class="lbl">Bezetting per dag</p>';
-  html += dates.length ? dates.map(function (d) {
-    var used = CONFIG.times.filter(function (t) { return slotTaken(d, t); }).length;
-    var cap = CONFIG.times.length, pct = Math.round((used / cap) * 100);
-    return '<div class="occrow"><span class="d">' + fmtDateShort(d) + '</span><div class="bar"><i class="' + (pct >= 80 ? "hot" : "") + '" style="width:' + (used > 0 ? Math.max(pct, 6) : 0) + '%"></i></div><span class="c">' + used + "/" + cap + " ritten</span></div>";
-  }).join("") : '<p class="muted">Geen aankomende datums in de configuratie.</p>';
+  html += '<div class="card" style="margin-bottom:16px"><p class="lbl">Bezetting per dag (do t/m zo, 12:00–17:00)</p>';
+  html += renderCalendar(false);
+  html += '<p class="hint">Groen = blok van 3–5 uur past nog, geel = deels bezet met te weinig uren over, rood = volgeboekt, grijs = gesloten.</p>';
   html += "</div>";
 
   html += '<div class="tblwrap"><table><thead><tr><th>Klant</th><th>Wanneer</th><th>Groep</th><th>Bedrag</th><th>Status</th><th>Acties</th></tr></thead><tbody>';
@@ -614,10 +704,10 @@ function renderAdmin() {
       '<td><div class="nm">' + esc(b.name) + '</div><div class="sub">' + esc(b.ref) + " · " + esc(b.email) + (b.phone ? " · " + esc(b.phone) : "") + "</div>" +
       (b.remarks ? '<div class="sub">“' + esc(b.remarks) + '”</div>' : "") +
       (b.status === "geannuleerd" && b.cancelReason ? '<div class="sub">Annuleringsreden: ' + esc(b.cancelReason) + "</div>" : "") + "</td>" +
-      '<td class="muted">' + fmtDateShort(b.date) + " · " + b.time + " – " + endTime(b.time) + "</td>" +
+      '<td class="muted">' + fmtDateShort(b.date) + " · " + b.time + " – " + endTime(b.time, b.hours) + " (" + b.hours + " uur)</td>" +
       '<td class="muted">' + esc(groupLabel(b)) + "</td>" +
       '<td><span class="amount">' + euro(b.price) + "</span>" +
-      (b.price !== CONFIG.price ? '<span class="tag">afgesproken</span><div class="sub">' + esc(b.agreedReason) + "</div>" : "") + "</td>" +
+      (b.price !== b.hours * CONFIG.pricePerHour ? '<span class="tag">afgesproken</span><div class="sub">' + esc(b.agreedReason) + "</div>" : "") + "</td>" +
       '<td><label class="sr-only" for="st-' + esc(b.ref) + '">Status van ' + esc(b.ref) + '</label><select id="st-' + esc(b.ref) + '" class="status b-' + b.status + '" data-act="status:' + esc(b.ref) + '"' +
       (b.status === "geannuleerd" ? " disabled" : "") + ">" + opt + "</select></td>" +
       '<td><div style="display:flex;gap:4px;align-items:center">' +
@@ -641,6 +731,8 @@ document.addEventListener("click", function (e) {
 
   if (act === "view") { S.view = arg; }
   else if (act === "date") { S.date = arg; S.time = null; }
+  else if (act === "hours") { S.hours = parseInt(arg, 10); S.time = null; }
+  else if (act === "cal") { S.calOffset = Math.min(3, Math.max(0, S.calOffset + parseInt(arg, 10))); }
   else if (act === "time") { S.time = arg; }
   else if (act === "step") {
     var field = parts[1], delta = parseInt(parts[2], 10);
@@ -662,8 +754,8 @@ document.addEventListener("click", function (e) {
   else if (act === "place") {
     if (!S.date || !S.time) {
       S.err = "Kies eerst een datum en starttijd."; S.step = 1;
-    } else if (slotTaken(S.date, S.time)) {
-      S.err = "Dit tijdslot is net bezet geraakt. Kies een ander tijdstip."; S.step = 1; S.time = null;
+    } else if (!isOpenDay(S.date) || startTimes(S.hours).indexOf(S.time) === -1 || slotTaken(S.date, S.time, S.hours)) {
+      S.err = "Dit blok is net bezet geraakt of valt buiten do t/m zo 12:00–17:00. Kies een ander tijdstip."; S.step = 1; S.time = null;
     } else if (totalPassengers() < 1 || totalPassengers() > CONFIG.maxPassengers || !agesValid()) {
       S.err = "Controleer de groep: maximaal " + CONFIG.maxPassengers + " passagiers en vul de leeftijden van de kinderen in."; S.step = 2;
     } else if (!S.form.name.trim() || !/^\S+@\S+\.\S+$/.test(S.form.email.trim())) {
@@ -673,10 +765,10 @@ document.addEventListener("click", function (e) {
     } else {
       S.err = "";
       S.placed = {
-        ref: makeRef(S.bookings), date: S.date, time: S.time,
+        ref: makeRef(S.bookings), date: S.date, time: S.time, hours: S.hours,
         adults: S.adults, children: S.children,
         ages: S.ages.slice(0, S.children).map(function (a) { return Number(a); }),
-        price: CONFIG.price, agreedReason: "",
+        price: S.hours * CONFIG.pricePerHour, agreedReason: "",
         name: S.form.name.trim(), email: S.form.email.trim(), phone: S.form.phone.trim(),
         remarks: S.form.remarks.trim(), status: "nieuw", cancelReason: "",
         createdAt: new Date().toISOString()
@@ -686,7 +778,7 @@ document.addEventListener("click", function (e) {
     }
   }
   else if (act === "newbooking") {
-    S.placed = null; S.step = 1; S.date = null; S.time = null;
+    S.placed = null; S.step = 1; S.date = null; S.time = null; S.hours = 3;
     S.adults = 2; S.children = 0; S.ages = []; S.err = "";
     S.form = { name: "", email: "", phone: "", remarks: "" };
   }
@@ -725,15 +817,16 @@ document.addEventListener("click", function (e) {
   else if (act === "price") {
     var bp = S.bookings.find(function (b) { return b.ref === arg; });
     if (bp) {
-      var amount = window.prompt("Afgesproken prijs voor " + arg + " in euro (standaard " + euro(CONFIG.price) + "):", String(bp.price));
+      var standard = bp.hours * CONFIG.pricePerHour;
+      var amount = window.prompt("Afgesproken prijs voor " + arg + " in euro (standaard " + bp.hours + " uur × " + euro(CONFIG.pricePerHour) + " = " + euro(standard) + "):", String(bp.price));
       if (amount !== null) {
         var value = Number(String(amount).replace(",", "."));
         if (!isFinite(value) || value < 0) {
           window.alert("Dat is geen geldig bedrag.");
         } else {
-          var why = value === CONFIG.price ? "" : (window.prompt("Reden voor de afgesproken prijs (bijv. telefonisch afgesproken):", bp.agreedReason || "") || "");
+          var why = value === standard ? "" : (window.prompt("Reden voor de afgesproken prijs (bijv. telefonisch afgesproken):", bp.agreedReason || "") || "");
           bp.price = Math.round(value * 100) / 100;
-          bp.agreedReason = value === CONFIG.price ? "" : why.trim();
+          bp.agreedReason = value === standard ? "" : why.trim();
           save();
           window.alert("Prijs bijgewerkt naar " + euro(bp.price) + ". In de live versie krijgt de klant hier automatisch een mail over.");
         }

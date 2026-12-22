@@ -1,9 +1,10 @@
 # boekingenTON-v2
 
-Boekingsdemo voor De Vlerk (amfibieboten Nijmegen): één rij- en vaartocht
-van 1 uur voor vast € 125 per rit (max. 4 passagiers), boekingswizard in
-3 stappen, "Mijn boeking" (alleen eigen boeking via nummer + e-mailadres)
-en een beheerweergave met bezetting en omzetwaarde.
+Boekingsdemo voor De Vlerk (amfibieboten Nijmegen): rij- en vaartocht
+donderdag t/m zondag tussen 12:00 en 17:00, in blokken van 3, 4 of 5 uur
+à € 125 per uur (max. 4 passagiers), met maandkalender in kleuren
+(vrij/deels bezet/vol/gesloten) in wizard én beheer, boekingswizard in
+3 stappen en "Mijn boeking" (alleen eigen boeking via nummer + e-mailadres).
 Preview: https://boekingen-ton-v2.pages.dev
 Nagemaakt van [boekingenTON](https://github.com/BBsSolutions-Hosting-FreemiumApps/boekingenTON)
 na een audit op 22 december 2026, met de auditpunten verwerkt (zie `CHANGELOG.md`).

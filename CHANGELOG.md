@@ -56,3 +56,19 @@ inlog voor Beheer, bevestigingsmail, betaling en echte De Vlerk-data.
 Nog te doen in fase 2/3: backend + database, beheer achter inlog,
 automatische mails, zelf vragen beheren, Google Agenda-koppeling,
 echte datums/tijden en contactgegevens van Ton.
+
+## 22 december 2026 — Kalender met kleuren, blokken van 3–5 uur
+
+- Op aanwijzing van Ben: boekbaar op 4 dagen per week (zelf ingevuld:
+  donderdag t/m zondag), tussen 12:00 en 17:00, in blokken van 3, 4 of
+  5 uur à € 125 per uur. Dit vervangt het ene uur uit fase 1; Ton moet
+  dagen en blokken nog bevestigen.
+- Maandkalender in de wizard én in Beheer met kleuren per dag:
+  groen = blok past nog ("x uur vrij"), geel = deels bezet met te
+  weinig uren over ("nog x uur vrij"), rood = volgeboekt,
+  grijs = gesloten (ma–wo). Met legenda en maandnavigatie.
+- Starttijden per uur binnen 12:00–17:00, overlapcheck op blokniveau.
+- Demo-boekingen aangepast: za 6 feb vol (5 uur), zo 7 feb deels
+  (3 uur bezet, 2 uur vrij), za 13 feb afgesproken prijs € 300.
+- Nog steeds demo met localStorage; fase 2 (backend/inlog/mails)
+  staat als taak klaar met plan.

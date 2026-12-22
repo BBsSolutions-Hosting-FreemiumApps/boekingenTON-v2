@@ -7,7 +7,7 @@ Overdrachtspunt tussen sessies. Werk dit bestand bij na elke ronde.
 - Nieuwe repo, nagemaakt van `boekingenTON` na audit van 22 december 2026.
   Audit-oordeel origineel: 7,5/10 als demo, 3/10 als live boekingssysteem.
 - Eén `index.html` (HTML/CSS/JS), geen buildstap, geen backend.
-  Boekingen staan alleen in `localStorage` (`devlerk_bookings_v2`),
+  Boekingen staan alleen in `localStorage` (`devlerk_bookings_v4`),
   met 3 demo-boekingen als startdata.
 - Fase 1 na feedback van Ton (22 dec 2026): één product (rij- en vaartocht
   1 uur Nijmegen, vast € 125 per rit, max. 4 passagiers), maatwerk-blok voor
@@ -18,6 +18,14 @@ Overdrachtspunt tussen sessies. Werk dit bestand bij na elke ronde.
   https://boekingen-ton-v2.pages.dev (Cloudflare Pages, noindex).
   Eerdere auditfixes (unieke nummers, data-sanering, toegankelijkheid)
   zijn behouden.
+- Kalender-ronde (22 dec 2026, aanwijzing Ben): boekbaar do t/m zo
+  (dagen zelf ingevuld, Ton bevestigt nog), 12:00–17:00, blokken van
+  3/4/5 uur à € 125 per uur. Maandkalender met kleuren in wizard én
+  beheer: groen = blok past ("x uur vrij"), geel = deels bezet, te
+  weinig uren over, rood = volgeboekt, grijs = gesloten (ma–wo).
+- Fase 2 (backend/inlog/mails) staat als taak klaar met plan in
+  workspace/boekingenTON-v2-preview/fase2-plan.md; wacht op Tons
+  antwoorden en Bens keuzes.
 
 ## Open vóór echte livegang (niet in deze demo opgelost)
 
@@ -26,10 +34,10 @@ Overdrachtspunt tussen sessies. Werk dit bestand bij na elke ronde.
    Zonder backend ziet Ton geen boekingen en is capaciteit per bezoeker apart.
 2. **Beheer achter inlog** (bijv. Cloudflare Access) en "Mijn boekingen"
    alleen via inlog of boekingsnummer + e-mailadres.
-3. **Echte data bevestigen met Ton**: bootcapaciteit, tochten, prijzen,
-   vaartijden en opstapplaats. De demo rekent met 24 plekken en
-   € 19,50–€ 39,50 p.p.; de bekende Splash & Go was max. 4 passagiers
-   à € 125 per uur. Dat verschil moet eerst helder zijn.
+3. **Echte data bevestigen met Ton**: kloppen do t/m zo, 12:00–17:00 en
+   blokken van 3–5 uur à € 125/uur (wijkt af van zijn eerdere "alleen
+   1 uur online, langer maatwerk"), max. 4 passagiers, opstapplaats en
+   contactgegevens voor maatwerk.
 4. **Bevestigingsmail** naar klant en melding naar Ton bij nieuwe boeking.
 5. **Betaling of aanbetaling** als dat gewenst is, plus annuleringsvoorwaarden
    en privacytekst op de pagina.
