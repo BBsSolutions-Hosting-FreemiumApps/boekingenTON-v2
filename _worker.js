@@ -14,7 +14,7 @@ const CONFIG = {
   openDays: [4, 5, 6, 0], // do, vr, za, zo (getUTCDay)
   dayStart: 12,
   dayEnd: 17,
-  durations: [1, 2, 3],
+  durations: [1, 2],
   pricePerHourCents: 12500,
   maxPassengers: 4,
   timezone: "Europe/Amsterdam",
@@ -92,7 +92,7 @@ export function validateBooking(input, now = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errors.push("Ongeldige datum");
   if (!/^\d{2}:00$/.test(time)) errors.push("Starttijd moet op het hele uur");
   const startHour = Number(time.slice(0, 2));
-  if (!CONFIG.durations.includes(hours)) errors.push("Alleen blokken van 1, 2 of 3 uur");
+  if (!CONFIG.durations.includes(hours)) errors.push("Alleen blokken van 1 of 2 uur");
   if (startHour < CONFIG.dayStart || startHour + hours > CONFIG.dayEnd) {
     errors.push("Blok moet binnen 12:00–17:00 vallen");
   }

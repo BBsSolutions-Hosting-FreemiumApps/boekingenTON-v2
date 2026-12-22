@@ -109,3 +109,9 @@ echte datums/tijden en contactgegevens van Ton.
   database opgeslagen (agendaStatus "niet-gekoppeld").
 - Frontend boekt, zoekt en annuleert via de API; demo-boekingen
   blijven lokaal voor de beheer-demo (fase 2b: login + echte lijst).
+
+## 22 december 2026 — blok van 3 uur eruit
+
+- Op Bens verzoek alleen nog blokken van 1 en 2 uur boekbaar
+  (€ 125 / € 250), in frontend én server-validatie. Bestaande
+  langere demo-/agenda-events blijven gewoon bezet tonen.
