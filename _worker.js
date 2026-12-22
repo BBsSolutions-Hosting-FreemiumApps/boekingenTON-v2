@@ -75,7 +75,7 @@ async function availability(env) {
   const busy = parseBusy(await res.text());
   return Response.json(
     { ok: true, source: "google-calendar-testagenda", busy },
-    { headers: { "Cache-Control": "public, max-age=300" } }
+    { headers: { "Cache-Control": "public, max-age=60" } }
   );
 }
 

@@ -896,7 +896,7 @@ document.addEventListener("change", function (e) {
 });
 
 render();
-if (typeof fetch === "function") fetch("/api/availability").then(function (r) { return r.json(); }).then(function (data) {
+if (typeof fetch === "function") fetch("/api/availability", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
   if (data && data.ok && Array.isArray(data.busy)) {
     S.agendaBusy = data.busy;
     S.agendaStatus = "live";
