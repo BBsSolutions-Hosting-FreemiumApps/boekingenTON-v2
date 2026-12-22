@@ -389,25 +389,48 @@ var S = {
   adults: 2, children: 0, ages: [],
   form: { name: "", email: "", phone: "", remarks: "" },
   placed: null, err: "",
-  lookup: { ref: "", email: "", result: null, err: "", searched: false }
+  lookup: { ref: "", email: "", result: null, err: "", searched: false },
+  agendaBusy: [], agendaStatus: "laden"
 };
 function save() { try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S.bookings)); } catch (e) {} }
 
 /* Eén voertuig: een blok is bezet zodra een actieve boeking overlapt. */
 function slotTaken(date, time, hours) {
   var start = minutes(time), end = start + (hours || S.hours) * 60;
+  var agendaTaken = agendaIntervals(date).some(function (iv) {
+    return start < iv[1] * 60 && iv[0] * 60 < end;
+  });
+  if (agendaTaken) return true;
   return S.bookings.some(function (b) {
     if (b.date !== date || b.status === "geannuleerd") return false;
     var bs = minutes(b.time), be = bs + b.hours * 60;
     return start < be && bs < end;
   });
 }
-/* Vrije uren op een dag binnen 12:00-17:00, op basis van actieve boekingen. */
+/* Bezet-blokken uit de Google Agenda (via /api/availability), lokaal gemaakt. */
+function agendaIntervals(iso) {
+  var out = [];
+  S.agendaBusy.forEach(function (iv) {
+    var fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+    function parts(d) {
+      var o = {};
+      fmt.formatToParts(d).forEach(function (x) { o[x.type] = x.value; });
+      return { date: o.year + "-" + o.month + "-" + o.day, hour: (Number(o.hour) % 24) + Number(o.minute) / 60 };
+    }
+    var a = parts(new Date(iv.start)), b = parts(new Date(iv.end));
+    if (a.date === iso) out.push([a.hour, b.date === iso ? b.hour : 24]);
+    else if (a.date < iso && b.date >= iso) out.push([0, b.date === iso ? b.hour : 24]);
+  });
+  return out;
+}
+/* Vrije uren op een dag binnen 12:00-17:00, op basis van actieve boekingen
+   plus bezet-blokken uit de Google Agenda. */
 function dayInfo(iso) {
   var today = new Date(); today.setHours(0, 0, 0, 0);
   if (!isOpenDay(iso) || new Date(iso + "T00:00:00") < today) return { kind: "closed", free: 0, label: "gesloten" };
   var busy = S.bookings.filter(function (b) { return b.date === iso && b.status !== "geannuleerd"; })
     .map(function (b) { return [minutes(b.time) / 60, minutes(b.time) / 60 + b.hours]; })
+    .concat(agendaIntervals(iso))
     .sort(function (a, b) { return a[0] - b[0]; });
   var free = 0, cursor = CONFIG.windowStart, largest = 0;
   busy.forEach(function (iv) {
@@ -479,6 +502,14 @@ function renderMaatwerk() {
 
 /* ---------- Kalender met kleuren: vrij / deels / vol / gesloten ---------- */
 var MONTHS_FULL = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+function agendaStatusHTML() {
+  var txt = S.agendaStatus === "live"
+    ? "Beschikbaarheid live uit de Google Agenda (testagenda van Ben)."
+    : S.agendaStatus === "laden"
+      ? "Beschikbaarheid wordt opgehaald uit de Google Agenda…"
+      : "Google Agenda nog niet gekoppeld: je ziet demo-beschikbaarheid.";
+  return '<p class="hint" role="status">' + txt + "</p>";
+}
 function renderCalendar(clickable) {
   var base = new Date(); base.setDate(1); base.setHours(0, 0, 0, 0);
   base.setMonth(base.getMonth() + S.calOffset);
@@ -531,7 +562,7 @@ function renderWizard() {
         return '<button type="button" class="chip ' + (sel ? "sel" : "") + '" data-act="hours:' + h + '" aria-pressed="' + sel + '">' +
           h + " uur · " + euro(h * CONFIG.pricePerHour) + "</button>";
       }).join("") + "</div>";
-    html += '<p class="lbl" style="margin-top:18px">Kies een dag (donderdag t/m zondag, 12:00–17:00)</p>';
+    html += '<p class="lbl" style="margin-top:18px">Kies een dag (donderdag t/m zondag, 12:00–17:00)</p>' + agendaStatusHTML();
     html += renderCalendar(true);
     if (S.date) {
       var starts = startTimes(S.hours);
@@ -865,6 +896,15 @@ document.addEventListener("change", function (e) {
 });
 
 render();
+if (typeof fetch === "function") fetch("/api/availability").then(function (r) { return r.json(); }).then(function (data) {
+  if (data && data.ok && Array.isArray(data.busy)) {
+    S.agendaBusy = data.busy;
+    S.agendaStatus = "live";
+  } else {
+    S.agendaStatus = "demo";
+  }
+  render();
+}).catch(function () { S.agendaStatus = "demo"; render(); });
 </script>
 </body>
 </html>

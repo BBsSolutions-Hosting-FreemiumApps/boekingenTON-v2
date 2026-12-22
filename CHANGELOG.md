@@ -81,3 +81,15 @@ echte datums/tijden en contactgegevens van Ton.
 - Kalenderkleuren aangepast: groen = hele dag vrij (5 uur),
   geel = deels bezet met nog uren vrij (klikbaar), rood = vol,
   grijs = gesloten.
+
+## 22 december 2026 — API-koppeling testagenda (fase 2/3a)
+
+- `_worker.js` toegevoegd: `GET /api/availability` leest vrij/bezet uit
+  de Google Agenda "devlerk reserveren test" van Ben via het geheime
+  iCal-adres in de Cloudflare-omgevingsvariabele `SECRET_ICAL_URL`
+  (encrypted, nooit in code/repo/chat) en geeft alleen bezette
+  tijdvakken terug, geen titels of namen.
+- Frontend haalt de beschikbaarheid op en rekent agenda-bezet mee in
+  kalenderkleuren en starttijden; zonder koppeling valt hij terug op
+  demo-beschikbaarheid met een melding op de pagina.
+- Testevents in Bens testagenda: 6 feb 2027 vol, 7 feb en 13 feb deels.
