@@ -1,7 +1,7 @@
 # boekingenTON-v2
 
 Boekingsdemo voor De Vlerk (amfibieboten Nijmegen): rij- en vaartocht
-donderdag t/m zondag tussen 12:00 en 17:00, in blokken van 3, 4 of 5 uur
+donderdag t/m zondag tussen 12:00 en 17:00, in blokken van 1, 2 of 3 uur
 à € 125 per uur (max. 4 passagiers), met maandkalender in kleuren
 (vrij/deels bezet/vol/gesloten) in wizard én beheer, boekingswizard in
 3 stappen en "Mijn boeking" (alleen eigen boeking via nummer + e-mailadres).

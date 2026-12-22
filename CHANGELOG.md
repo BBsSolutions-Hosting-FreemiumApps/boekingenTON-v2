@@ -72,3 +72,12 @@ echte datums/tijden en contactgegevens van Ton.
   (3 uur bezet, 2 uur vrij), za 13 feb afgesproken prijs € 300.
 - Nog steeds demo met localStorage; fase 2 (backend/inlog/mails)
   staat als taak klaar met plan.
+
+## 22 december 2026 — Blokken van 1, 2 en 3 uur
+
+- Op aanwijzing van Ben: ook 1 en 2 uur boekbaar; 4 en 5 uur worden
+  niet getoond. Boekbare blokken zijn nu 1, 2 en 3 uur à € 125/uur
+  (€ 125 / € 250 / € 375).
+- Kalenderkleuren aangepast: groen = hele dag vrij (5 uur),
+  geel = deels bezet met nog uren vrij (klikbaar), rood = vol,
+  grijs = gesloten.
