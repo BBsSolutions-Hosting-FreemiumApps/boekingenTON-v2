@@ -224,7 +224,7 @@
 
 <main class="wrap" id="app"></main>
 
-<footer>Boekingssysteem De Vlerk · demo: boekingen worden alleen lokaal in je browser opgeslagen, er wordt niets verstuurd of betaald.</footer>
+<footer>Boekingssysteem De Vlerk · testversie: boekingen worden echt opgeslagen en de beschikbaarheid komt live uit de agenda. Er wordt nog geen bevestigingsmail verstuurd en niets betaald.</footer>
 
 <script>
 "use strict";
@@ -660,7 +660,7 @@ function renderConfirm() {
     krow("Groep", groupLabel(b)) + krow("Totaal", euro(b.price), true) +
     "</div>" +
     '<p style="margin-top:14px">Bewaar je boekingsnummer. Daarmee zie je alleen je eigen boeking terug onder "Mijn boeking". ' +
-    "In deze demo wordt er geen bevestigingsmail verstuurd; in de live versie krijg je die direct per e-mail.</p>" +
+    "Je boeking is opgeslagen. Er wordt in deze testversie nog geen bevestigingsmail verstuurd.</p>" +
     '<div style="margin-top:16px"><button type="button" class="btn btn-primary" data-act="newbooking">Nieuwe boeking</button></div></div>';
 }
 function krow(k, v, big) { return '<div class="krow"><span>' + esc(k) + '</span><b class="' + (big ? "big" : "") + '">' + esc(v) + "</b></div>"; }
