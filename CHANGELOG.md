@@ -34,3 +34,25 @@ auditpunten van 22 december 2026 verwerkt:
 
 Niet opgelost in deze demo (bewust, zie STATUS.md): backend/database,
 inlog voor Beheer, bevestigingsmail, betaling en echte De Vlerk-data.
+
+## 22 december 2026 — Fase 1: frontend op maat na feedback van Ton
+
+- Eén product: rij- en vaartocht van 1 uur in Nijmegen, vaste prijs
+  € 125 per rit ongeacht het aantal passagiers (max. 4 in totaal).
+  De 3 demo-tochten, prijs per persoon, extra's en kortingactie zijn weg.
+- Maatwerk-blok: andere plaats of langer varen via mail/telefoon
+  (contactgegevens nog invullen in CONFIG).
+- Groep-stap: volwassenen + kinderen, per kind verplichte leeftijd,
+  totaal maximaal 4 passagiers.
+- Klantview en adminview gescheiden: "Mijn boeking" toont alleen de
+  eigen boeking na invoer van boekingsnummer + e-mailadres; de lijst
+  met alle boekingen staat alleen nog in Beheer (demo, nog zonder inlog).
+- Beheer: annuleren vraagt verplicht om een reden (in de live versie
+  gaat die automatisch per mail naar de klant) en per boeking kan een
+  afgesproken prijs met reden worden ingesteld.
+- Tijdslot is bezet zodra er één actieve boeking overlapt (rit + buffer).
+- Preview: https://boekingen-ton-v2.pages.dev (Cloudflare Pages, noindex).
+
+Nog te doen in fase 2/3: backend + database, beheer achter inlog,
+automatische mails, zelf vragen beheren, Google Agenda-koppeling,
+echte datums/tijden en contactgegevens van Ton.

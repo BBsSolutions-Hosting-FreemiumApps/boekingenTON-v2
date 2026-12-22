@@ -9,14 +9,15 @@ Overdrachtspunt tussen sessies. Werk dit bestand bij na elke ronde.
 - Eén `index.html` (HTML/CSS/JS), geen buildstap, geen backend.
   Boekingen staan alleen in `localStorage` (`devlerk_bookings_v2`),
   met 3 demo-boekingen als startdata.
-- Verwerkt uit de audit: live zoekfilter met focusbehoud, bevestiging bij
-  annuleren/verwijderen, capaciteitshercheck bij bevestigen, overlap-aware
-  bezetting (een vaart van 120 min blokkeert het volgende tijdslot mee),
-  vaste actiekorting in plaats van een klant-toggle, unieke boekingsnummers,
-  validatie/sanering van opgeslagen data, datums generiek met jaartal en
-  verleden datums verborgen, toegankelijkheid (h1, labels, aria-pressed,
-  focus-stijl, contrast, mobiele stappenbalk), demo-waarschuwingen in
-  Mijn boekingen en Beheer, README/STATUS/CHANGELOG toegevoegd.
+- Fase 1 na feedback van Ton (22 dec 2026): één product (rij- en vaartocht
+  1 uur Nijmegen, vast € 125 per rit, max. 4 passagiers), maatwerk-blok voor
+  andere plaats/langer, volwassenen + kinderen met verplichte leeftijden,
+  klantview ("Mijn boeking", alleen eigen boeking via nummer + e-mail) en
+  adminview gescheiden, annuleren in beheer met verplichte reden,
+  afgesproken prijs per boeking in beheer. Preview live op
+  https://boekingen-ton-v2.pages.dev (Cloudflare Pages, noindex).
+  Eerdere auditfixes (unieke nummers, data-sanering, toegankelijkheid)
+  zijn behouden.
 
 ## Open vóór echte livegang (niet in deze demo opgelost)
 
